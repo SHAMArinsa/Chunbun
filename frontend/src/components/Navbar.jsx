@@ -114,16 +114,12 @@ export default function Navbar() {
               </li>
 
               <li>
-                <Link
-                  to="/internship"
-                  className={`hover:text-[#1E40AF] ${
-                    location.pathname.startsWith("/internship")
-                      ? "text-[#1E40AF] font-semibold"
-                      : ""
-                  }`}
+                <a
+                  href="https://intern.arinsaaiminds.com/"
+                  className="hover:text-[#1E40AF]"
                 >
                   Internship
-                </Link>
+                </a>
               </li>
 
               <li className="relative group">
@@ -406,12 +402,21 @@ export default function Navbar() {
             {[
               { name: "Home", path: "/" },
               { name: "About Us", path: "/about" },
-              { name: "Internship", path: "/internship" },
+              { name: "Internship", path: "https://intern.arinsaaiminds.com/", external: true },
               { name: "Industries", path: "/industries" },
               { name: "Case Studies", path: "/case-studies" },
               { name: "Blog", path: "/blog" },
               { name: "Contact", path: "/contact" },
-            ].map((item) => (
+            ].map((item) => item.external ? (
+              <a
+                key={item.path}
+                href={item.path}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-4 py-3 rounded-xl transition-all hover:bg-gray-100"
+              >
+                {item.name}
+              </a>
+            ) : (
               <Link
                 key={item.path}
                 to={item.path}
