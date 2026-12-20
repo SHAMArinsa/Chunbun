@@ -1,5 +1,4 @@
 import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
-import { useEffect } from "react";
 
 import Home from "./components/Home";
 import About from "./pages/About";
@@ -15,20 +14,13 @@ import CaseStudyDetail from "./pages/CaseStudyDetail";
 import Blog from "./pages/Blog";
 import ArticleDetail from "./pages/ArticleDetail";
 import BlogCategory from "./pages/BlogCategory";
-import { InternshipFAQ, InternshipHome } from "./pages/Internship";
+import { InternshipFAQ } from "./pages/Internship";
+import InternshipPrograms from "./pages/InternshipPrograms";
 import Contact from "./pages/Contact";
 import CaptureExpert from "./pages/CaptureExpert";
 import LegalPage from "./pages/LegalPage";
 
 import ScrollToTop from "./components/ScrollToTop";
-
-function ExternalInternshipRegistration() {
-  useEffect(() => {
-    window.location.replace("https://intern.arinsaaiminds.com/");
-  }, []);
-
-  return null;
-}
 
 function App() {
   return (
@@ -59,8 +51,8 @@ function App() {
         <Route path="/blog/tag/:tagSlug" element={<BlogCategory />} />
         <Route path="/blog/:slug" element={<ArticleDetail />} />
 
-        <Route path="/internship" element={<InternshipHome />} />
-        <Route path="/internship/register" element={<ExternalInternshipRegistration />} />
+        <Route path="/internship" element={<InternshipPrograms />} />
+        <Route path="/internship/register" element={<Navigate to="/contact" replace />} />
         <Route path="/internship/faq" element={<InternshipFAQ />} />
         <Route path="/internship/basic" element={<Navigate to="/internship" replace />} />
         <Route path="/internship/professional" element={<Navigate to="/internship" replace />} />

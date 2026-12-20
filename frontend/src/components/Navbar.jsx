@@ -114,12 +114,16 @@ export default function Navbar() {
               </li>
 
               <li>
-                <a
-                  href="https://intern.arinsaaiminds.com/"
-                  className="hover:text-[#1E40AF]"
+                <Link
+                  to="/internship"
+                  className={`hover:text-[#1E40AF] ${
+                    location.pathname.startsWith("/internship")
+                      ? "text-[#1E40AF] font-semibold"
+                      : ""
+                  }`}
                 >
                   Internship
-                </a>
+                </Link>
               </li>
 
               <li className="relative group">
@@ -402,7 +406,7 @@ export default function Navbar() {
             {[
               { name: "Home", path: "/" },
               { name: "About Us", path: "/about" },
-              { name: "Internship", path: "https://intern.arinsaaiminds.com/", external: true },
+              { name: "Internship", path: "/internship" },
               { name: "Industries", path: "/industries" },
               { name: "Case Studies", path: "/case-studies" },
               { name: "Blog", path: "/blog" },
