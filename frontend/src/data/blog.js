@@ -5,13 +5,15 @@ export const blogCategories=[['artificial-intelligence','Artificial Intelligence
 /* Card details. The text is in articleContent.js.
 
    Fill in reviews[slug] once a named person has checked an article:
-     author     the real writer or reviewer, who must work at ARINSA (search engines are told so)
+     reviewer   the real name of the person who checked it
+     role       their real job title at ARINSA
      published  the real date, "YYYY-MM-DD"
+   The company stays the author. The page says "Reviewed by" and the name.
    The article then loses its draft label and enters search and the sitemap. */
 const reviews = {
-  // "designing-reliable-data-pipelines": { author: "", published: "" },
+  "identifying-high-value-ai-use-cases": { reviewer: "Aritri Chakraborty", role: "Co-Founder & Director", published: "2026-12-24" },
 };
-const article=(title,slug,category,[image,shareImage],excerpt,tags,services,featured=false)=>({id:slug,title,slug,category,image,shareImage,excerpt,tags,services,featured,status:"published",contentType:"Technical Guide",readingTime:readingMinutes(slug),author:"ARINSA AI MINDS",reviewed:Boolean(reviews[slug]?.author&&reviews[slug]?.published),...reviews[slug]});
+const article=(title,slug,category,[image,shareImage],excerpt,tags,services,featured=false)=>({id:slug,title,slug,category,image,shareImage,excerpt,tags,services,featured,status:"published",contentType:"Technical Guide",readingTime:readingMinutes(slug),author:"ARINSA AI MINDS",reviewed:Boolean(reviews[slug]?.reviewer&&reviews[slug]?.role&&reviews[slug]?.published),...reviews[slug]});
 export const articles=[
 article('Building a Production-Ready RAG Application','building-production-ready-rag-application','generative-ai',[ragImage,ragShare],'A practical guide to retrieval, grounded responses, evaluation and controls for private business knowledge.',['RAG','Large Language Models','Vector Databases'],['rag-solutions','generative-ai-development'],true),
 article('How to Identify High-Value AI Use Cases','identifying-high-value-ai-use-cases','artificial-intelligence',[aiImage,aiShare],'A structured way to assess business value, feasibility, risk and ownership before committing to an AI initiative.',['Enterprise AI','AI Governance','Responsible AI'],['ai-strategy-consulting']),

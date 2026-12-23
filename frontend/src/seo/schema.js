@@ -84,7 +84,7 @@ export const articleSchema = (article, path) => ({
   keywords: article.tags.join(", "),
   inLanguage: "en",
   ...(article.published && { datePublished: article.published }),
-  author: article.reviewed ? { "@type": "Person", name: article.author, worksFor: ref(ORG_ID) } : ref(ORG_ID),
+  author: ref(ORG_ID),
   publisher: ref(ORG_ID),
   mainEntityOfPage: ref(`${absoluteUrl(path)}#webpage`),
 });

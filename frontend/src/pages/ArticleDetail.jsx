@@ -56,6 +56,7 @@ export default function ArticleDetail() {
             <p className="text-xl text-blue-50/90 leading-8 mt-6">{article.excerpt}</p>
             <p className="text-blue-200 mt-6">
               {article.author}
+              {article.reviewed && ` · Reviewed by ${article.reviewer}, ${article.role}`}
               {article.published && <> · <time dateTime={article.published}>{longDate(article.published)}</time></>}
               {` · ${article.readingTime} min read`}
               {!article.reviewed && " · Draft, technical review pending"}
