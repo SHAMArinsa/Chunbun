@@ -8,6 +8,7 @@ export const company = {
   legalName: "ARINSA AI MINDS PRIVATE LIMITED",
   email: "info@arinsaaiminds.com",
   telephone: "+91-91237-45946",
+  whatsapp: "+91 89618 22260",
   address: { street: "5 Baikuntha Ghosh Road, Kasba", locality: "Kolkata", postalCode: "700042", region: "West Bengal", country: "IN" },
   linkedin: "https://www.linkedin.com/company/arinsaaiminds",
   description:
@@ -23,6 +24,9 @@ export const company = {
     "Product Engineering",
   ],
 };
+
+/* Opens a WhatsApp chat with the first message already written. */
+export const whatsappUrl = `https://wa.me/${company.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent("Hello ARINSA AI MINDS, I would like to discuss a project.")}`;
 
 export const founders = [
   { name: "Aritri Chakraborty", role: "Co-Founder & Director", linkedin: "https://www.linkedin.com/in/aritri-chakraborty-50a595267" },

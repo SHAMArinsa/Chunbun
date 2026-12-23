@@ -29,8 +29,8 @@ export default function BackToTop() {
       onClick={scrollToTop}
       className={`
         fixed
-        bottom-6
-        right-6
+        bottom-7 lg:bottom-24
+        right-24 lg:right-7
         z-50
         w-12
         h-12

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Navigate, Routes, Route } from "react-router-dom";
 
 import ScrollToTop from "./components/ScrollToTop";
+import WhatsAppButton from "./components/WhatsAppButton";
 import { pageRedirects, routes } from "./routes";
 
 function App() {
@@ -19,6 +20,8 @@ function App() {
           ))}
         </Routes>
       </Suspense>
+
+      <WhatsAppButton />
     </>
   );
 }

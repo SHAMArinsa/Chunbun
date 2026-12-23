@@ -1,5 +1,6 @@
 import { ChevronRight, Send, Mail, Phone, MapPin, Heart, Newspaper } from "lucide-react";
-import { FaLinkedinIn } from "react-icons/fa6";
+import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
+import { company, whatsappUrl } from "../config/site";
 import { Link } from "react-router-dom";
 import { SHOW_DPIIT, SHOW_IEC, SHOW_ISO, SHOW_MSME, SHOW_UDYAM } from "../config/sections";
 
@@ -97,13 +98,14 @@ export default function Footer() {
           <address className="mt-5 space-y-3 border-t border-[#E6ECF5] pt-5 not-italic">
             <a href="mailto:info@arinsaaiminds.com" className="flex items-center gap-3 text-sm text-[#4A5D84] hover:text-[#0B5ED7]"><Mail size={15} className="shrink-0 text-[#0B5ED7]" aria-hidden="true" /><span className="break-all">info@arinsaaiminds.com</span></a>
             <a href="tel:+919123745946" className="flex items-center gap-3 text-sm text-[#4A5D84] hover:text-[#0B5ED7]"><Phone size={15} className="shrink-0 text-[#0B5ED7]" aria-hidden="true" />+91 91237 45946</a>
+            <a href={whatsappUrl} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${company.whatsapp} (opens in a new tab)`} className="flex items-center gap-3 text-sm text-[#4A5D84] hover:text-[#0B5ED7]"><FaWhatsapp size={15} className="shrink-0 text-[#0B5ED7]" aria-hidden="true" />{company.whatsapp}</a>
             <a href="https://www.google.com/maps/search/?api=1&query=Kolkata%2C%20West%20Bengal%2C%20India" target="_blank" rel="noreferrer" className="flex items-start gap-3 text-sm text-[#4A5D84] hover:text-[#0B5ED7]"><MapPin size={15} className="mt-1 shrink-0 text-[#0B5ED7]" aria-hidden="true" />Kolkata, West Bengal, India</a>
           </address>
         </div>
       </div>
     </div>
     <div className="border-t border-[#E6ECF5]">
-      <div className="mx-auto flex max-w-[1320px] flex-col items-center justify-between gap-3 px-6 py-4 lg:flex-row">
+      <div className="mx-auto flex max-w-[1320px] flex-col items-center justify-between gap-3 px-6 pt-4 pb-24 lg:flex-row lg:pb-4 lg:pr-24">
         <p className="text-xs text-[#5A6B8C]">© {currentYear} ARINSA AI MINDS. All Rights Reserved.</p>
         <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-[#5A6B8C]">
           <Link to="/privacy-policy" className="hover:text-[#0B5ED7]">Privacy Policy</Link><Link to="/terms-of-service" className="hover:text-[#0B5ED7]">Terms of Service</Link><Link to="/cookie-policy" className="hover:text-[#0B5ED7]">Cookie Policy</Link>

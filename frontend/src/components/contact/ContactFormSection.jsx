@@ -1,8 +1,9 @@
 import { useState } from "react";
 import QuoteModal from "../QuoteModal";
 import ContactForm from "./ContactForm";
-import { company } from "../../config/site";
+import { company, whatsappUrl } from "../../config/site";
 
+import { FaWhatsapp } from "react-icons/fa6";
 import {
   Mail,
   Phone,
@@ -86,6 +87,22 @@ export default function ContactFormSection() {
                       <p className="text-gray-600">
                         +91 9123745946
                       </p>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-4">
+                    <div className="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center">
+                      <FaWhatsapp size={24} aria-hidden="true" />
+                    </div>
+
+                    <div>
+                      <h3 className="font-semibold">
+                        WhatsApp
+                      </h3>
+
+                      <a href={whatsappUrl} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${company.whatsapp} (opens in a new tab)`} className="text-[#1559bd] font-semibold underline">
+                        {company.whatsapp}
+                      </a>
                     </div>
                   </div>
 
