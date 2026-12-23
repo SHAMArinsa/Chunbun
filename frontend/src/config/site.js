@@ -36,3 +36,6 @@ export const absoluteUrl = (path = "/") => (/^https?:/.test(path) ? path : `${SI
 /* Proves to Google Search Console that this site is ours. It is public by design
    and must stay on the home page, or Google withdraws access to the search data. */
 export const GOOGLE_SITE_VERIFICATION = "6WmGO16g7Er2R_YpKdoMBebP8ppDXfiPLgH4qkm5vPY";
+
+/* The same proof for Bing Webmaster Tools. */
+export const BING_SITE_VERIFICATION = "CDC2CBAB63370F786F62E75852B62C36";

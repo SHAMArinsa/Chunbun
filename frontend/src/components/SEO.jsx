@@ -1,8 +1,8 @@
-import { GOOGLE_SITE_VERIFICATION, SOCIAL_IMAGE, absoluteUrl, company } from "../config/site";
+import { BING_SITE_VERIFICATION, GOOGLE_SITE_VERIFICATION, SOCIAL_IMAGE, absoluteUrl, company } from "../config/site";
 import { breadcrumbSchema, organizationSchema, pageSchema, websiteSchema } from "../seo/schema";
 
 const googleVerification = import.meta.env.VITE_GOOGLE_SITE_VERIFICATION || GOOGLE_SITE_VERIFICATION;
-const bingVerification = import.meta.env.VITE_BING_SITE_VERIFICATION;
+const bingVerification = import.meta.env.VITE_BING_SITE_VERIFICATION || BING_SITE_VERIFICATION;
 
 /* Page metadata and structured data. React 19 moves <title>, <meta> and <link>
    into <head> by itself, in the browser and in the pre-built HTML.
