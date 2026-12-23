@@ -135,7 +135,7 @@ export default function CTA() {
                 className="
                 w-full
                 sm:w-auto
-                bg-[#3B82F6]
+                bg-[#2563EB]
                 text-white
                 px-8
                 py-4
@@ -145,7 +145,7 @@ export default function CTA() {
                 items-center
                 justify-center
                 gap-2
-                hover:bg-[#2563EB]
+                hover:bg-[#1D4ED8]
                 transition-all
                 duration-300
                 "

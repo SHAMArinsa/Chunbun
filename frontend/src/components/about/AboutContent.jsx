@@ -1,7 +1,7 @@
 // src/components/AboutContent.jsx
 
 import { CheckCircle } from "lucide-react";
-import aboutImage from "../../assets/about_2.jpg";
+import aboutImage from "../../assets/web/about_2.webp";
 
 export default function AboutContent() {
   return (

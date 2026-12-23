@@ -96,10 +96,10 @@ export default function Workflow() {
                   absolute
                   top-4
                   right-4
-                  text-[#3B82F6]
+                  text-[#60A5FA]
                   text-3xl
                   font-bold
-                  opacity-20
+                  opacity-60
                   "
                 >
                   0{index + 1}

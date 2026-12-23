@@ -8,14 +8,14 @@ import {
   Scale,
   Cpu,
 } from "lucide-react";
-import financeImage from "../assets/industry-finance.jpg";
-import retailImage from "../assets/industry-retail.jpg";
-import healthcareImage from "../assets/industry-healthcare.jpg";
-import manufacturingImage from "../assets/industry-manufacturing.jpg";
-import educationImage from "../assets/industry-education.jpg";
-import logisticsImage from "../assets/industry-logistics.jpg";
-import technologyImage from "../assets/industry-telecom.jpg";
-import legalImage from "../assets/industry-insurance.jpg";
+import financeImage from "../assets/web/industry-finance.webp";
+import retailImage from "../assets/web/industry-retail.webp";
+import healthcareImage from "../assets/web/industry-healthcare.webp";
+import manufacturingImage from "../assets/web/industry-manufacturing.webp";
+import educationImage from "../assets/web/industry-education.webp";
+import logisticsImage from "../assets/web/industry-logistics.webp";
+import technologyImage from "../assets/web/industry-telecom.webp";
+import legalImage from "../assets/web/industry-insurance.webp";
 
 const industries = [
   {
@@ -76,7 +76,7 @@ export default function Industries() {
 
         <div className="text-center mb-20">
 
-          <p className="text-[#3B82F6] uppercase tracking-[4px] font-semibold">
+          <p className="text-[#2563EB] uppercase tracking-[4px] font-semibold">
             Industries We Serve
           </p>
 

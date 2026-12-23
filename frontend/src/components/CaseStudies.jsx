@@ -1,9 +1,9 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import partsIntelligenceImg from "../assets/case_studies_parts_intelligence.jpg";
-import ragAssistantImg from "../assets/case_studies_rag_assistant.jpg";
-import procurementAiImg from "../assets/case_studies_procurement_ai.jpg";
+import partsIntelligenceImg from "../assets/web/case_studies_parts_intelligence.webp";
+import ragAssistantImg from "../assets/web/case_studies_rag_assistant.webp";
+import procurementAiImg from "../assets/web/case_studies_procurement_ai.webp";
 
 const caseStudies = [
   {
@@ -37,7 +37,7 @@ export default function CaseStudies() {
         <div className="text-center mb-10 md:mb-16">
           <p
             className="
-            text-[#3B82F6]
+            text-[#60A5FA]
             uppercase
             tracking-[3px]
             text-xs
@@ -133,7 +133,7 @@ export default function CaseStudies() {
 
                 <span
                   className="
-                  text-[#3B82F6]
+                  text-[#60A5FA]
                   text-xs
                   uppercase
                   tracking-[2px]
@@ -175,7 +175,7 @@ export default function CaseStudies() {
                     flex
                     items-center
                     gap-2
-                    text-[#3B82F6]
+                    text-[#60A5FA]
                     text-sm
                     font-semibold
                     hover:text-white

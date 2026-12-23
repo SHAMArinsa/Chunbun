@@ -22,7 +22,7 @@ export default function CaseStudyDetail() {
 
   return (
     <>
-      <SEO title={guide.title} description={guide.description} path={`/case-studies/${slug}`} breadcrumbs={breadcrumbs} image={study.image} />
+      <SEO title={guide.title} description={guide.description} path={`/case-studies/${slug}`} breadcrumbs={breadcrumbs} image={study.shareImage} />
       <Navbar />
       <main className="text-[#071B3B]">
         <section className="bg-[#071B3B] text-white py-20">

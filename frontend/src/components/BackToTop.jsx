@@ -24,6 +24,8 @@ export default function BackToTop() {
 
   return (
     <button
+      type="button"
+      aria-label="Back to top"
       onClick={scrollToTop}
       className={`
         fixed
@@ -44,7 +46,7 @@ export default function BackToTop() {
         ${
           visible
             ? "opacity-100 translate-y-0"
-            : "opacity-0 translate-y-5 pointer-events-none"
+            : "invisible opacity-0 translate-y-5 pointer-events-none"
         }
       `}
     >

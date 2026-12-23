@@ -1,7 +1,7 @@
 /* JSON-LD builders. Nodes reference each other by @id.
    Never add ratings, reviews, awards, certifications or dates here
    unless they are verified and visible on the page. */
-import { SITE_URL, absoluteUrl, company, founders } from "../config/site";
+import { SOCIAL_IMAGE, SITE_URL, absoluteUrl, company, founders } from "../config/site";
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -14,6 +14,7 @@ export const organizationSchema = () => ({
   legalName: company.legalName,
   url: `${SITE_URL}/`,
   logo: { "@type": "ImageObject", "@id": `${SITE_URL}/#logo`, url: absoluteUrl("/arinsa-logo.png"), width: 512, height: 512 },
+  image: absoluteUrl(SOCIAL_IMAGE.path),
   description: company.description,
   email: company.email,
   telephone: company.telephone,
@@ -77,7 +78,7 @@ export const articleSchema = (article, path) => ({
   "@id": `${absoluteUrl(path)}#article`,
   headline: article.title,
   description: article.excerpt,
-  image: absoluteUrl(article.image),
+  image: absoluteUrl(article.shareImage),
   keywords: article.tags.join(", "),
   inLanguage: "en",
   ...(article.published && { datePublished: article.published }),

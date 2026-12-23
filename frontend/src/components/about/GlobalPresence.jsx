@@ -34,7 +34,7 @@ export default function GlobalPresence() {
             </p>
             <Link
               to="/contact"
-              className="inline-block mt-8 bg-[#3B82F6] text-white px-8 py-4 rounded-xl font-semibold hover:bg-[#2563EB] transition-all duration-300"
+              className="inline-block mt-8 bg-[#2563EB] text-white px-8 py-4 rounded-xl font-semibold hover:bg-[#1D4ED8] transition-all duration-300"
             >
               Discuss Your Project
             </Link>

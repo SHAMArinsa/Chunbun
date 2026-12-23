@@ -160,9 +160,9 @@ export default function ContactFormSection() {
                       setShowQuoteModal(true)
                     }
                     className="
-                    bg-[#3B82F6]
+                    bg-[#2563EB]
                     text-white
-                    hover:bg-[#2563EB]
+                    hover:bg-[#1D4ED8]
                     transition-all
                     duration-300
                     px-6

@@ -1,6 +1,6 @@
 import { FaLinkedinIn } from "react-icons/fa6";
-import aritriPhoto from "../../assets/optimized/aritri-chakraborty.jpg";
-import sayanPhoto from "../../assets/optimized/sayan-banerjee.jpg";
+import aritriPhoto from "../../assets/web/aritri-chakraborty.webp";
+import sayanPhoto from "../../assets/web/sayan-banerjee.webp";
 
 const founders = [
   {
@@ -28,7 +28,7 @@ export default function OurTeam() {
     <section id="our-team" className="scroll-mt-24 bg-[#F7F9FC] py-20 lg:py-24" aria-labelledby="our-team-title">
       <div className="mx-auto max-w-[1500px] px-6 sm:px-8">
         <header className="mx-auto max-w-3xl text-center">
-          <p className="font-semibold uppercase tracking-wider text-[#3B82F6]">
+          <p className="font-semibold uppercase tracking-wider text-[#2563EB]">
             The people behind ARINSA AI MINDS
           </p>
           <h2 id="our-team-title" className="mt-4 text-4xl font-bold text-[#08192F] sm:text-5xl">
@@ -51,7 +51,7 @@ export default function OurTeam() {
                   className="h-28 w-28 shrink-0 rounded-3xl object-cover ring-4 ring-[#3B82F6]/10"
                 />
                 <div className="flex flex-1 flex-col">
-                  <p className="text-sm font-bold uppercase tracking-[0.12em] text-[#3B82F6]">
+                  <p className="text-sm font-bold uppercase tracking-[0.12em] text-[#2563EB]">
                     {founder.role}
                   </p>
                   <h3 className="mt-2 text-2xl font-bold text-[#08192F] sm:text-3xl">

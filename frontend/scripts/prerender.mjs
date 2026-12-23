@@ -9,11 +9,26 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const serverBuild = path.join(root, "dist-ssr");
 
-const { render, indexablePaths, unlistedPaths, hiddenPaths, redirects, llmsText, SITE_URL } = await import(
+const { render, pageSource, indexablePaths, unlistedPaths, hiddenPaths, redirects, llmsText, SITE_URL } = await import(
   pathToFileURL(path.join(serverBuild, "entry-server.js"))
 );
 const template = await readFile(path.join(dist, "index.html"), "utf8");
 const problems = [];
+
+/* Which built files each page needs, so the browser can fetch them together. */
+const manifest = JSON.parse(await readFile(path.join(dist, ".vite", "manifest.json"), "utf8"));
+const filesFor = (key, found = new Set()) => {
+  if (found.has(key)) return found;
+  found.add(key);
+  for (const next of manifest[key].imports || []) filesFor(next, found);
+  return found;
+};
+const alreadyLoaded = filesFor("index.html");
+function pageFiles(url) {
+  const source = pageSource(url);
+  if (!manifest[source]) throw new Error(`${url}: ${source} is not in the build`);
+  return [...filesFor(source)].filter((key) => !alreadyLoaded.has(key)).map((key) => `<link rel="modulepreload" crossorigin href="/${manifest[key].file}">`);
+}
 
 /* React puts <title>, <meta> and <link> before the page body when there is no
    <head> to put them in. Move them into the real one. */
@@ -30,7 +45,7 @@ function splitHead(markup) {
 function buildPage(url, dataPath = url) {
   const { head, body } = splitHead(render(url));
   return template
-    .replace("<!--page-head-->", () => head)
+    .replace("<!--page-head-->", () => [head, ...pageFiles(url)].join("\n  "))
     .replace('<div id="root"></div>', () => `<div id="root" data-path="${dataPath}">${body}</div>`);
 }
 
@@ -107,6 +122,7 @@ for (const source of new Set([...Object.keys(redirects), ...Object.keys(hosted)]
 }
 
 await rm(serverBuild, { recursive: true, force: true });
+await rm(path.join(dist, ".vite"), { recursive: true, force: true });
 
 if (problems.length) {
   console.error(`\nPage checks failed:\n${[...new Set(problems)].map((text) => `  - ${text}`).join("\n")}\n`);

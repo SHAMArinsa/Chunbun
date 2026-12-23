@@ -45,7 +45,7 @@ export default function ArticleDetail() {
 
   return (
     <>
-      <SEO title={`${article.title} | ARINSA AI MINDS`} description={article.excerpt} path={path} breadcrumbs={breadcrumbs} noindex={!article.reviewed} type="article" image={article.image} schema={[articleSchema(article, path)]} />
+      <SEO title={`${article.title} | ARINSA AI MINDS`} description={article.excerpt} path={path} breadcrumbs={breadcrumbs} noindex={!article.reviewed} type="article" image={article.shareImage} schema={[articleSchema(article, path)]} />
       <Navbar />
       <main className="text-[#071B3B]">
         <header className="bg-[#071B3B] text-white py-16">

@@ -1,11 +1,11 @@
 import { Link, useParams } from "react-router-dom";
 import Navbar from "../../components/Navbar"; import Footer from "../../components/Footer"; import SEO from "../../components/SEO"; import NotFound from "../NotFound"; import { serviceSchema } from "../../seo/schema";
-import aiStrategyHero from "../../assets/optimized/ai-strategy-hero.jpg";
-import generativeAiHero from "../../assets/optimized/generative-ai-hero.jpg";
-import aiAgentsHero from "../../assets/case_studies_rag_assistant.jpg";
-import dataAnalyticsHero from "../../assets/hero_2.jpg";
-import webDevelopmentHero from "../../assets/services_1.jpg";
-import cloudDevopsHero from "../../assets/optimized/home-hero-background.jpg";
+import aiStrategyHero from "../../assets/web/ai-strategy-hero.webp";
+import generativeAiHero from "../../assets/web/generative-ai-hero.webp";
+import aiAgentsHero from "../../assets/web/case_studies_rag_assistant.webp";
+import dataAnalyticsHero from "../../assets/web/hero_2.webp";
+import webDevelopmentHero from "../../assets/web/services_1.webp";
+import cloudDevopsHero from "../../assets/web/home-hero-background.webp";
 import ServiceGuide, { OnThisPage } from "../../components/services/ServiceGuide";
 import { serviceGuides } from "../../data/serviceContent";
 import { allServices, getService, lowerName } from "../../data/services"; import { ArchitectureDiagram, Breadcrumbs, CheckList, CTA, FAQ, SectionHeader, ServiceCard } from "../../components/services/ServiceUI";

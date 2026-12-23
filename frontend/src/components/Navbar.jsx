@@ -12,7 +12,7 @@ import {
 } from "react-router-dom";
 
 import QuoteModal from "./QuoteModal";
-import arinsaLogo from "../assets/optimized/arinsa-logo.png";
+import arinsaLogo from "../assets/web/arinsa-logo.webp";
 
 export default function Navbar() {
   const location = useLocation();
@@ -26,6 +26,7 @@ export default function Navbar() {
   return (
     <>
       <nav
+        aria-label="Main"
         className="
         bg-white
         border-b
@@ -64,6 +65,8 @@ export default function Navbar() {
               <img
                 src={arinsaLogo}
                 alt="ARINSA AI MINDS"
+                width="280"
+                height="280"
                 className="
                 h-12
                 sm:h-14
@@ -353,7 +356,8 @@ export default function Navbar() {
 
       {/* MOBILE DRAWER */}
 
-      <div
+      <nav
+        aria-label="Mobile menu"
         inert={!mobileMenuOpen}
         className={`
         fixed
@@ -381,6 +385,8 @@ export default function Navbar() {
           <img
             src={arinsaLogo}
             alt="ARINSA AI MINDS"
+                width="280"
+                height="280"
             className="h-12 object-contain"
           />
 
@@ -559,7 +565,7 @@ export default function Navbar() {
           </button>
 
         </div>
-      </div>
+      </nav>
 
       <QuoteModal
         isOpen={showQuoteModal}

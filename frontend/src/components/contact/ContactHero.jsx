@@ -1,4 +1,6 @@
-import contactImg from "../../assets/optimized/contact-hero.jpg";
+import WideImage from "../WideImage";
+import contactImg from "../../assets/web/contact-hero.webp";
+import contactImgSmall from "../../assets/web/contact-hero-800.webp";
 
 export default function ContactHero() {
   return (
@@ -12,9 +14,9 @@ export default function ContactHero() {
 >
       {/* Background Image */}
 
-      <img
-        src={contactImg}
-        alt=""
+      <WideImage
+        small={contactImgSmall}
+        large={contactImg}
         className="
         absolute
         inset-0
@@ -52,7 +54,7 @@ export default function ContactHero() {
 
           <p
             className="
-            text-[#3B82F6]
+            text-[#60A5FA]
             uppercase
             tracking-[2px]
             text-lg

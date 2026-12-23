@@ -3,7 +3,7 @@ import { FaLinkedinIn } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 import { SHOW_DPIIT, SHOW_IEC, SHOW_ISO, SHOW_MSME, SHOW_UDYAM } from "../config/sections";
 
-import arinsaLogo from "../assets/optimized/arinsa-logo.png";
+import arinsaLogo from "../assets/web/arinsa-logo.webp";
 import udyamMsmeLogo from "../assets/optimized/udyam-msme.png";
 import isoLogo from "../assets/optimized/iso-9001.png";
 import msmeLogo from "../assets/certifications/msme-india.jpg";
@@ -77,7 +77,7 @@ export default function Footer() {
       <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr] lg:gap-6">
         <div>
           <Link to="/" aria-label="ARINSA AI MINDS home" className="inline-block rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B5ED7]">
-            <img src={arinsaLogo} alt="ARINSA AI MINDS" className="w-[140px] object-contain" />
+            <img src={arinsaLogo} alt="ARINSA AI MINDS" width="280" height="280" loading="lazy" className="w-[140px] object-contain" />
           </Link>
           <div className="mt-4 h-[3px] w-16 rounded-full bg-[#0B5ED7]" />
           <p className="mt-5 max-w-[320px] text-sm leading-7 text-[#4A5D84]">We design and build AI, automation, data, cloud and custom software systems for organizations.</p>
@@ -104,11 +104,11 @@ export default function Footer() {
     </div>
     <div className="border-t border-[#E6ECF5]">
       <div className="mx-auto flex max-w-[1320px] flex-col items-center justify-between gap-3 px-6 py-4 lg:flex-row">
-        <p className="text-xs text-[#66789A]">© {currentYear} ARINSA AI MINDS. All Rights Reserved.</p>
-        <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-[#66789A]">
+        <p className="text-xs text-[#5A6B8C]">© {currentYear} ARINSA AI MINDS. All Rights Reserved.</p>
+        <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-[#5A6B8C]">
           <Link to="/privacy-policy" className="hover:text-[#0B5ED7]">Privacy Policy</Link><Link to="/terms-of-service" className="hover:text-[#0B5ED7]">Terms of Service</Link><Link to="/cookie-policy" className="hover:text-[#0B5ED7]">Cookie Policy</Link>
         </nav>
-        <div className="flex items-center gap-2 text-xs text-[#66789A]">Designed with <Heart size={13} className="text-[#0B5ED7]" aria-hidden="true" /> for a smarter future</div>
+        <div className="flex items-center gap-2 text-xs text-[#5A6B8C]">Designed with <Heart size={13} className="text-[#0B5ED7]" aria-hidden="true" /> for a smarter future</div>
       </div>
     </div>
   </footer>;

@@ -44,7 +44,7 @@ export default function AboutStats() {
 
         <div className="text-center mb-16">
 
-          <p className="text-[#3B82F6] uppercase tracking-wider font-semibold">
+          <p className="text-[#60A5FA] uppercase tracking-wider font-semibold">
             How We Approach the Work
           </p>
 

@@ -193,7 +193,7 @@ export default function FlexiblePay({ programme, onProgrammeChange, initialPlan,
                     className={`relative text-left rounded-2xl border-2 p-5 flex flex-col bg-white transition hover:-translate-y-0.5 ${selected ? `${theme.border} shadow-lg` : "border-slate-200 hover:border-slate-300 hover:shadow-md"}`}
                   >
                     {isFull ? (
-                      <span className="self-start rounded-lg bg-emerald-500 text-white text-[10.5px] leading-4 font-bold uppercase tracking-wider px-2.5 py-1 mb-2 shadow-sm">
+                      <span className="self-start rounded-lg bg-emerald-700 text-white text-[10.5px] leading-4 font-bold uppercase tracking-wider px-2.5 py-1 mb-2 shadow-sm">
                         {plan.badge}
                       </span>
                     ) : (
@@ -203,12 +203,12 @@ export default function FlexiblePay({ programme, onProgrammeChange, initialPlan,
                       <span className="font-bold text-[#071B3B]">{plan.name}</span>
                       <Radio selected={selected} theme={theme} />
                     </span>
-                    <span className="block text-xs text-slate-500 mt-1">{planTagline(programme, plan)}</span>
+                    <span className="block text-xs text-slate-600 mt-1">{planTagline(programme, plan)}</span>
 
                     <span className={`mt-4 rounded-xl px-3 py-3 ${selected ? theme.soft : "bg-slate-50"}`}>
                       {PRICING_DISPLAY.showStandardPrice && (
                         <>
-                          <span className="flex justify-between gap-2 text-xs text-slate-500">
+                          <span className="flex justify-between gap-2 text-xs text-slate-600">
                             <span>Standard price</span>
                             <span className="font-semibold">{formatINR(fees.standardPrice)}</span>
                           </span>
@@ -217,7 +217,7 @@ export default function FlexiblePay({ programme, onProgrammeChange, initialPlan,
                           </span>
                         </>
                       )}
-                      <span className="block text-xs text-slate-500 mt-2">Final payable{TAX_LABELS.show && ` · ${TAX_LABELS.short}`}</span>
+                      <span className="block text-xs text-slate-600 mt-2">Final payable{TAX_LABELS.show && ` · ${TAX_LABELS.short}`}</span>
                       <span className="block text-2xl font-bold text-[#071B3B]">{formatINR(plan.total)}</span>
                     </span>
 

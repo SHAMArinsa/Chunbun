@@ -304,7 +304,7 @@ export default function InternshipPrograms() {
                   type="button"
                   aria-selected={item.slug === active}
                   onClick={() => setActive(item.slug)}
-                  className={`px-4 py-2 rounded-lg text-sm font-bold transition ${item.slug === active ? "bg-white shadow text-[#071B3B]" : "text-slate-500 hover:text-[#071B3B]"}`}
+                  className={`px-4 py-2 rounded-lg text-sm font-bold transition ${item.slug === active ? "bg-white shadow text-[#071B3B]" : "text-slate-600 hover:text-[#071B3B]"}`}
                 >
                   {item.name} · {item.duration}
                 </button>

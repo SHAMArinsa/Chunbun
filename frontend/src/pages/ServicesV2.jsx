@@ -3,7 +3,9 @@ import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import SEO from "../components/SEO";
-import reference from "../assets/optimized/services-hero.jpg";
+import WideImage from "../components/WideImage";
+import reference from "../assets/web/services-hero.webp";
+import referenceSmall from "../assets/web/services-hero-800.webp";
 import { allServices, categories } from "../data/services";
 import { CTA, SectionHeader, ServiceFinder } from "../components/services/ServiceUI";
 
@@ -12,7 +14,7 @@ const scaled = (value) => `${(parseFloat(value) * 850) / 658}%`;
 const hotspotStyle = (left, top, width, height) => ({ position: "absolute", left, top: scaled(top), width, height: scaled(height), zIndex: 2, borderRadius: 10 });
 function ServiceVisual() {
   return <section aria-label="ARINSA AI MINDS services" style={{ position: "relative", overflow: "hidden", background: "white", aspectRatio: "1656 / 658" }}>
-    <img src={reference} alt="" style={{ position: "absolute", top: 0, left: 0, width: "100%", maxWidth: "none", transform: "translateY(-10.6%)", pointerEvents: "none" }}/>
+    <WideImage small={referenceSmall} large={reference} style={{ position: "absolute", top: 0, left: 0, width: "100%", maxWidth: "none", transform: "translateY(-10.6%)", pointerEvents: "none" }}/>
     <div className="sr-only"><h1>Technology services designed for intelligent growth</h1><p>From AI strategy and intelligent automation to scalable software products and data platforms, ARINSA AI MINDS helps organizations turn operational challenges into secure, practical digital solutions.</p></div>
     <Link aria-label="Discuss your requirements" to="/contact" style={hotspotStyle("8.5%", "60.7%", "17%", "7%")}/>
     <a aria-label="Explore our capabilities" href="#directory" style={hotspotStyle("26.5%", "60.7%", "16%", "7%")}/>

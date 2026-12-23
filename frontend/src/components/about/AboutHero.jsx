@@ -1,12 +1,15 @@
-import about1 from "../../assets/about_1.jpg";
+import WideImage from "../WideImage";
+import about1 from "../../assets/web/about_1.webp";
+import about1Small from "../../assets/web/about_1-800.webp";
 
 export default function AboutHero() {
   return (
     <section className="relative min-h-[500px] sm:h-[520px] overflow-hidden">
 
       {/* Background Image */}
-      <img
-        src={about1}
+      <WideImage
+        small={about1Small}
+        large={about1}
         alt="About ARINSA AI MINDS"
         className="absolute inset-0 w-full h-full object-cover"
       />
@@ -19,7 +22,7 @@ export default function AboutHero() {
 
         <div className="max-w-2xl">
 
-          <p className="text-[#3B82F6] text-sm uppercase tracking-[3px] sm:tracking-[4px] font-semibold">
+          <p className="text-[#60A5FA] text-sm uppercase tracking-[3px] sm:tracking-[4px] font-semibold">
             About Us
           </p>
 
