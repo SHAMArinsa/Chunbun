@@ -12,6 +12,7 @@ export const blogCategories=[['artificial-intelligence','Artificial Intelligence
    The article then loses its draft label and enters search and the sitemap. */
 const reviews = {
   "identifying-high-value-ai-use-cases": { reviewer: "Aritri Chakraborty", role: "Co-Founder & Director", published: "2026-12-24" },
+  "human-in-the-loop-ai-agent-design": { reviewer: "Aritri Chakraborty", role: "Co-Founder & Director", published: "2026-12-24" },
 };
 const article=(title,slug,category,[image,shareImage],excerpt,tags,services,featured=false)=>({id:slug,title,slug,category,image,shareImage,excerpt,tags,services,featured,status:"published",contentType:"Technical Guide",readingTime:readingMinutes(slug),author:"ARINSA AI MINDS",reviewed:Boolean(reviews[slug]?.reviewer&&reviews[slug]?.role&&reviews[slug]?.published),...reviews[slug]});
 export const articles=[
