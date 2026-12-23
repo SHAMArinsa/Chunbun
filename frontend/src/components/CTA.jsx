@@ -1,8 +1,7 @@
 import { ArrowRight } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 export default function CTA() {
-  const navigate = useNavigate();
 
   return (
     <section className="bg-[#F7F9FC] py-12 md:py-20">
@@ -79,7 +78,7 @@ export default function CTA() {
               font-semibold
               "
             >
-              Ready To Transform?
+              Have a Project in Mind?
             </p>
 
             <h2
@@ -93,11 +92,11 @@ export default function CTA() {
               leading-tight
               "
             >
-              Let's Build Intelligent
-              <br />
+              Tell Us What You
+              {" "}<br />
 
               <span className="text-[#60A5FA]">
-                Solutions Together
+                Want to Improve
               </span>
 
             </h2>
@@ -114,10 +113,7 @@ export default function CTA() {
               leading-7
               "
             >
-              Whether you're exploring Generative AI,
-              automation, enterprise applications, or
-              digital transformation, we're ready to help
-              turn your ideas into measurable business value.
+              A short description of the process, the people involved and the systems you use is enough to start a useful conversation.
             </p>
 
             {/* Buttons */}
@@ -134,8 +130,8 @@ export default function CTA() {
               "
             >
 
-              <button
-                onClick={() => navigate("/contact")}
+              <Link
+                to="/contact"
                 className="
                 w-full
                 sm:w-auto
@@ -154,12 +150,12 @@ export default function CTA() {
                 duration-300
                 "
               >
-                Schedule Consultation
+                Book a Consultation
                 <ArrowRight size={18} />
-              </button>
+              </Link>
 
-              <button
-                onClick={() => navigate("/services")}
+              <Link
+                to="/services"
                 className="
                 w-full
                 sm:w-auto
@@ -173,10 +169,11 @@ export default function CTA() {
                 hover:bg-white/10
                 transition-all
                 duration-300
+                text-center
                 "
               >
                 View Our Services
-              </button>
+              </Link>
 
             </div>
 

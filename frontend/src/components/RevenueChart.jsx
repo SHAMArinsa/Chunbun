@@ -22,9 +22,9 @@ const data = [
 export default function RevenueChart() {
   return (
     <div className="h-full text-white">
-      <h3 className="text-lg font-semibold mb-4">
+      <p className="text-lg font-semibold mb-4">
         Project Progress
-      </h3>
+      </p>
 
       <ResponsiveContainer width="100%" height="85%">
         <LineChart data={data}>

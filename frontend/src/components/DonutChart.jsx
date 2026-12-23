@@ -24,9 +24,9 @@ const COLORS = [
 export default function DonutChart() {
   return (
     <div className="h-full flex flex-col text-white">
-      <h3 className="text-lg font-semibold mb-2">
+      <p className="text-lg font-semibold mb-2">
         Solutions by Category
-      </h3>
+      </p>
 
       <div className="flex-1 flex items-center justify-center">
         <div className="w-full flex items-center justify-between">

@@ -1,0 +1,34 @@
+/* Single source of truth for company facts used in metadata, structured data,
+   the sitemap and llms.txt. Only add details that are verified and public. */
+
+export const SITE_URL = "https://www.arinsaaiminds.com";
+
+export const company = {
+  name: "ARINSA AI MINDS",
+  legalName: "ARINSA AI MINDS PRIVATE LIMITED",
+  email: "info@arinsaaiminds.com",
+  telephone: "+91-91237-45946",
+  address: { locality: "Kolkata", region: "West Bengal", country: "IN" },
+  linkedin: "https://www.linkedin.com/company/arinsaaiminds",
+  description:
+    "ARINSA AI MINDS is a technology company in Kolkata, India, that builds AI and generative AI applications, AI automation, enterprise software, data engineering and cloud solutions for organizations.",
+  expertise: [
+    "Artificial Intelligence",
+    "Generative AI",
+    "AI Automation",
+    "Enterprise Software",
+    "Data Engineering",
+    "Cloud Solutions",
+    "Digital Transformation",
+    "Product Engineering",
+  ],
+};
+
+export const founders = [
+  { name: "Aritri Chakraborty", role: "Co-Founder & Director", linkedin: "https://www.linkedin.com/in/aritri-chakraborty-50a595267" },
+  { name: "Sayan Banerjee", role: "Co-Founder & Director", linkedin: "https://www.linkedin.com/in/sayan-banerjee-886873126" },
+];
+
+export const SOCIAL_IMAGE = { path: "/social-card.jpg", width: 1200, height: 630, alt: "ARINSA AI MINDS: AI, automation, data and software engineering, Kolkata, India" };
+
+export const absoluteUrl = (path = "/") => (/^https?:/.test(path) ? path : `${SITE_URL}${path === "/" ? "/" : path}`);

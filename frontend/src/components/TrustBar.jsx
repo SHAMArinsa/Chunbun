@@ -11,23 +11,23 @@ export default function TrustBar() {
   const items = [
     {
       icon: ShieldCheck,
-      title: "Trusted by Businesses",
-      text: "Delivering reliable AI solutions trusted by 30+ clients globally.",
+      title: "Clear Scope First",
+      text: "We agree the problem, users and limits before we build.",
     },
     {
       icon: Users,
-      title: "Expert Team",
-      text: "A team of AI experts, data scientists & engineers.",
+      title: "Founder-Led",
+      text: "Our co-founders lead business strategy and engineering.",
     },
     {
       icon: Lightbulb,
-      title: "Innovative Solutions",
-      text: "Cutting-edge AI and automation tailored for your success.",
+      title: "Practical AI",
+      text: "We use AI where it helps, and simpler tools where it does not.",
     },
     {
       icon: Headphones,
-      title: "24/7 Support",
-      text: "We're here anytime you need us, every step of the way.",
+      title: "Easy to Reach",
+      text: "Monday to Friday, 9 AM to 7 PM IST, by email or phone.",
     },
   ];
 

@@ -1,5 +1,8 @@
+# All public pages are open to search engines and AI search crawlers
+# (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot and others).
+# Pages that should stay out of results use a noindex tag, which crawlers
+# must be able to read, so they are not blocked here.
 User-agent: *
-
 Allow: /
 
-Sitemap: https://arinsaaiminds.com/sitemap.xml
+Sitemap: https://www.arinsaaiminds.com/sitemap.xml

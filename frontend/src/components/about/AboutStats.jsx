@@ -11,27 +11,27 @@ export default function AboutStats() {
   const strengths = [
     {
       icon: Lightbulb,
-      title: "Strategic Approach",
+      title: "Questions First",
       description:
-        "We focus on solving real business challenges by aligning technology initiatives with measurable outcomes and long-term goals.",
+        "We ask how the work is done today, what mistakes cost and who will use the result, before we discuss tools.",
     },
     {
       icon: Handshake,
-      title: "Trusted Partnership",
+      title: "Visible Decisions",
       description:
-        "We work closely with our clients, fostering transparency, collaboration, and long-term relationships built on trust.",
+        "Scope, assumptions and exclusions are written down, so you can see what was decided and why.",
     },
     {
       icon: Rocket,
-      title: "Innovation Culture",
+      title: "Evidence Over Fashion",
       description:
-        "Our team continuously explores emerging technologies and modern methodologies to deliver future-ready solutions.",
+        "New methods are compared with simpler ones on your own examples, and have to earn their place.",
     },
     {
       icon: ShieldCheck,
-      title: "Excellence in Delivery",
+      title: "Honest Limits",
       description:
-        "We prioritize quality, security, scalability, and performance in every solution we design and deliver.",
+        "We tell you where a system may be wrong, and where a person should check the output.",
     },
   ];
 
@@ -45,19 +45,17 @@ export default function AboutStats() {
         <div className="text-center mb-16">
 
           <p className="text-[#3B82F6] uppercase tracking-wider font-semibold">
-            Why Organizations Choose Us
+            How We Approach the Work
           </p>
 
           <h2 className="text-white text-5xl font-bold mt-4 leading-tight">
-            Built On Trust,
-            <br />
-            Driven By Innovation
+            Clear Thinking,
+            {" "}<br />
+            Careful Engineering
           </h2>
 
           <p className="text-gray-400 text-xl mt-6 max-w-3xl mx-auto">
-            Combining business understanding, technical expertise,
-            and a commitment to excellence to deliver meaningful
-            outcomes for our clients.
+            What you can expect in our conversations, proposals and projects.
           </p>
 
         </div>

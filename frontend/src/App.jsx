@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
+import { Navigate, Routes, Route } from "react-router-dom";
 
 import Home from "./components/Home";
 import About from "./pages/About";
@@ -14,17 +14,22 @@ import CaseStudyDetail from "./pages/CaseStudyDetail";
 import Blog from "./pages/Blog";
 import ArticleDetail from "./pages/ArticleDetail";
 import BlogCategory from "./pages/BlogCategory";
-import { InternshipFAQ } from "./pages/Internship";
+import HowWeWork from "./pages/HowWeWork";
+import InternshipFaq from "./pages/InternshipFaq";
 import InternshipPrograms from "./pages/InternshipPrograms";
+import InternshipEnrolmentForm from "./pages/InternshipEnrolmentForm";
+import InternshipEnrol from "./pages/InternshipEnrol";
 import Contact from "./pages/Contact";
 import CaptureExpert from "./pages/CaptureExpert";
 import LegalPage from "./pages/LegalPage";
+import Answers from "./pages/Answers";
+import NotFound from "./pages/NotFound";
 
 import ScrollToTop from "./components/ScrollToTop";
 
 function App() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
 
       <Routes>
@@ -34,6 +39,8 @@ function App() {
         <Route path="/" element={<Home />} />
 
         <Route path="/about" element={<About />} />
+
+        <Route path="/how-we-work" element={<HowWeWork />} />
 
         <Route path="/services" element={<Services />} />
 
@@ -53,13 +60,16 @@ function App() {
 
         <Route path="/internship" element={<InternshipPrograms />} />
         <Route path="/internship/register" element={<Navigate to="/contact" replace />} />
-        <Route path="/internship/faq" element={<InternshipFAQ />} />
+        <Route path="/internship/faq" element={<InternshipFaq />} />
+        <Route path="/internship/enrol" element={<InternshipEnrol />} />
+        <Route path="/internship/enrolment-form" element={<InternshipEnrolmentForm />} />
         <Route path="/internship/basic" element={<Navigate to="/internship" replace />} />
         <Route path="/internship/professional" element={<Navigate to="/internship" replace />} />
         <Route path="/internship/premium" element={<Navigate to="/internship" replace />} />
 
         <Route path="/contact" element={<Contact />} />
         <Route path="/capture-expert" element={<CaptureExpert />} />
+        <Route path="/faq" element={<Answers />} />
         <Route path="/privacy-policy" element={<LegalPage />} />
         <Route path="/terms-of-service" element={<LegalPage />} />
         <Route path="/cookie-policy" element={<LegalPage />} />
@@ -68,10 +78,11 @@ function App() {
 
         <Route path="/services/:categorySlug/:serviceSlug" element={<ServiceDetail />} />
         <Route path="/services/:categorySlug" element={<ServiceCategory />} />
-        <Route path="/services/:slug" element={<ServiceDetail />} />
+
+        <Route path="*" element={<NotFound />} />
 
       </Routes>
-    </BrowserRouter>
+    </>
   );
 }
 

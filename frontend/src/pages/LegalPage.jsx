@@ -28,7 +28,7 @@ const legalPages = {
 export default function LegalPage() {
   const { pathname } = useLocation(); const page = legalPages[pathname];
   if (!page) return <Navigate to="/" replace />;
-  return <><SEO title={`${page.title} | ARINSA AI MINDS`} description={page.description} canonical={pathname} /><Navbar /><main>
+  return <><SEO title={`${page.title} | ARINSA AI MINDS`} description={page.description} path={pathname} breadcrumbs={[{ label: "Home", to: "/" }, { label: page.title }]} /><Navbar /><main>
     <header className="bg-[#071B3B] px-6 py-16 text-white lg:py-20"><div className="mx-auto max-w-[980px]"><p className="text-sm font-bold uppercase tracking-[0.16em] text-blue-200">Legal</p><h1 className="mt-4 text-4xl font-bold sm:text-5xl">{page.title}</h1><p className="mt-5 max-w-2xl text-lg leading-8 text-blue-50/85">{page.description}</p></div></header>
     <article className="mx-auto max-w-[980px] px-6 py-14 text-[#071B3B] lg:py-20"><p className="text-sm text-slate-500">Last updated: 30 April 2025</p><div className="mt-10 space-y-10">{page.sections.map(([heading, body]) => <section key={heading}><h2 className="text-2xl font-bold">{heading}</h2><p className="mt-4 text-base leading-8 text-slate-600">{body}</p></section>)}</div>
       <section className="mt-12 rounded-2xl border border-blue-100 bg-blue-50 p-6"><h2 className="text-xl font-bold">Contact</h2><p className="mt-3 leading-7 text-slate-600">Questions about this policy can be sent to <a className="font-semibold text-[#1559bd] underline" href="mailto:info@arinsaaiminds.com">info@arinsaaiminds.com</a>.</p></section>

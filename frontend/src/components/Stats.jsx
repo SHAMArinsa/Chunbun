@@ -7,7 +7,6 @@ import {
   Smile,
 } from "lucide-react";
 
-import CountUp from "react-countup";
 
 const stats = [
   {
@@ -95,7 +94,7 @@ export default function Stats() {
 
                     <div>
 
-                      <h2
+                      <p
                         className="
                         text-[#566baf]
                         text-4xl sm:text-5xl lg:text-6xl
@@ -103,9 +102,9 @@ export default function Stats() {
                         "
                       >
                         {item.value}
-                      </h2>
+                      </p>
 
-                      <h3
+                      <h2
                         className="
                         text-white
                         text-xl
@@ -114,7 +113,7 @@ export default function Stats() {
                         "
                       >
                         {item.title}
-                      </h3>
+                      </h2>
 
                       <p
                         className="

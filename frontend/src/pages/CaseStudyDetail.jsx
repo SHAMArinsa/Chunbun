@@ -1,2 +1,126 @@
-import { Navigate, useParams } from "react-router-dom"; import Navbar from "../components/Navbar"; import Footer from "../components/Footer"; import SEO from "../components/SEO"; import { caseStudyBySlug } from "../data/caseStudies"; import { allServices } from "../data/services"; import { ArchitectureDiagram, Breadcrumbs, CTA, CheckList, SectionHeader, ServiceCard } from "../components/services/ServiceUI";
-export default function CaseStudyDetail(){const {slug}=useParams();const study=caseStudyBySlug[slug];if(!study)return <Navigate to="/case-studies" replace/>;const services=allServices.filter(s=>study.services.includes(s.slug));return <><SEO title={`${study.title} Case Study | ARINSA AI MINDS`} description={study.summary} canonical={`/case-studies/${study.slug}`}/><Navbar/><main><section className="bg-[#071B3B] text-white py-20"><div className="max-w-[1320px] mx-auto px-6 grid lg:grid-cols-2 gap-12 items-end"><div><Breadcrumbs items={[{label:"Home",to:"/"},{label:"Case Studies",to:"/case-studies"},{label:study.title}]}/><p className="mt-10 text-blue-200 font-bold uppercase tracking-[.16em] text-sm">{study.classification} · {study.industry}</p><h1 className="text-5xl md:text-6xl font-bold mt-5">{study.title}</h1><p className="text-xl leading-8 text-blue-50/90 mt-6">{study.summary}</p><a href="#contact" className="inline-block mt-8 bg-white text-[#0b3c86] rounded-xl px-6 py-3.5 font-bold">Discuss a similar project</a></div><img src={study.image} alt={`${study.title} project visual`} className="rounded-3xl w-full aspect-[4/3] object-cover"/></div></section><nav className="sticky top-[70px] lg:top-[90px] z-30 bg-white border-b overflow-x-auto"><div className="max-w-[1320px] mx-auto px-6 py-4 flex gap-6 min-w-max text-sm font-semibold text-slate-600">{["Overview","Challenge","Solution","Features","Workflow","Architecture","Outcomes"].map(x=><a href={`#${x.toLowerCase()}`} key={x}>{x}</a>)}</div></nav><section id="overview" className="py-20"><div className="max-w-[1320px] mx-auto px-6 grid lg:grid-cols-2 gap-14"><div><SectionHeader eyebrow="Project at a glance" title="A structured foundation for practical work."/><div className="mt-7 space-y-4 text-slate-600"><p><b>Industry:</b> {study.industry}</p><p><b>Project classification:</b> {study.classification}</p><p><b>Publication status:</b> Content requires approval; no unverified metrics or client claims are presented.</p><p><b>Technology:</b> {study.technologies.join(", ")}</p></div></div><div className="bg-[#f6f9ff] rounded-3xl p-8"><h2 className="font-bold text-2xl">Executive summary</h2><p className="text-slate-600 leading-8 mt-5">{study.summary} The implementation approach focuses on the workflow surrounding the problem: the people involved, the information they need, the systems that exchange data and the controls needed to operate responsibly.</p><p className="text-slate-600 leading-8 mt-4">The project is presented as a technical solution pattern pending approved project detail. It is not a claim about a named customer, verified performance result or regulated outcome.</p></div></div></section><section id="challenge" className="py-20 bg-[#f6f9ff]"><div className="max-w-[1320px] mx-auto px-6 grid lg:grid-cols-2 gap-14"><div><SectionHeader eyebrow="The challenge" title="Create clarity where the current process creates friction." body={study.challenge}/></div><div><h3 className="font-bold text-xl">Project objectives</h3><div className="mt-5"><CheckList items={study.objectives}/></div><h3 className="font-bold text-xl mt-8">Users and stakeholders</h3><div className="flex flex-wrap gap-3 mt-4">{study.users.map(x=><span key={x} className="bg-white border rounded-full px-4 py-2 font-semibold">{x}</span>)}</div></div></div></section><section id="solution" className="py-20"><div className="max-w-[1320px] mx-auto px-6"><SectionHeader eyebrow="The solution" title="Modular technology that supports the end-to-end workflow."/><div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">{study.modules.map((x,i)=><article key={x} className="border rounded-2xl p-6"><span className="font-bold text-[#1559bd]">0{i+1}</span><h3 className="font-bold text-xl mt-7">{x}</h3><p className="text-slate-600 mt-3 leading-7">Designed to give relevant users an understandable, accountable way to complete work and review progress.</p></article>)}</div></div></section><section id="features" className="py-20 bg-[#071B3B] text-white"><div className="max-w-[1320px] mx-auto px-6"><SectionHeader light eyebrow="Key features" title="Focused on useful, observable work."/><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">{study.features.map(x=><div key={x} className="border border-white/15 rounded-xl p-5 font-semibold">{x}</div>)}</div></div></section><section id="workflow" className="py-20"><div className="max-w-[1320px] mx-auto px-6"><SectionHeader eyebrow="Workflow" title="From request to recorded outcome."/><div className="grid md:grid-cols-4 lg:grid-cols-7 gap-3 mt-10">{["Request begins","Information is captured","Input is validated","Processing runs","Review happens","Status updates","History remains available"].map((x,i)=><div key={x} className="border rounded-xl p-4"><span className="text-[#1559bd] font-bold">0{i+1}</span><p className="font-semibold mt-5">{x}</p></div>)}</div></div></section><section id="architecture" className="py-20 bg-[#f6f9ff]"><div className="max-w-[1320px] mx-auto px-6 grid lg:grid-cols-2 gap-14"><div><SectionHeader eyebrow="Solution architecture" title="A reference design for controlled information flow."/><div className="mt-8"><ArchitectureDiagram service={{name:study.title}}/></div></div><div><SectionHeader eyebrow="Security and governance" title="Appropriate controls are part of the design."/><div className="mt-8"><CheckList items={study.security}/></div></div></div></section><section id="outcomes" className="py-20"><div className="max-w-[1320px] mx-auto px-6"><SectionHeader eyebrow="Qualitative outcomes" title="What the solution is designed to make possible."/><div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">{study.outcomes.map(x=><div key={x} className="border rounded-2xl p-6 font-semibold">{x}</div>)}</div><p className="text-sm text-slate-500 mt-7">Quantitative project outcomes are not displayed until they are verified and approved for publication.</p></div></section><section className="py-20 bg-[#f6f9ff]"><div className="max-w-[1320px] mx-auto px-6"><SectionHeader eyebrow="Related services" title="Explore the capabilities behind this work."/><div className="grid md:grid-cols-3 gap-5 mt-10">{services.map(s=><ServiceCard key={s.slug} service={s}/>)}</div></div></section><div id="contact"><CTA title="Build a similar technology platform." body="Share your current workflow, data problem or product idea with ARINSA AI MINDS and explore a practical technology path forward."/></div></main><Footer/></>}
+import { Link, useParams } from "react-router-dom";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import SEO from "../components/SEO";
+import NotFound from "./NotFound";
+import { Breadcrumbs, CheckList, CTA, SectionHeader, ServiceCard } from "../components/services/ServiceUI";
+import { caseStudyBySlug } from "../data/caseStudies";
+import { conceptGuides } from "../data/conceptContent";
+import { allServices } from "../data/services";
+
+const Wide = ({ children, className = "" }) => <div className={`max-w-[1320px] mx-auto px-6 ${className}`}>{children}</div>;
+const sections = ["Problem", "Design", "Decisions", "Data", "Risks", "Start"];
+
+export default function CaseStudyDetail() {
+  const { slug } = useParams();
+  const study = caseStudyBySlug[slug];
+  if (!study) return <NotFound />;
+
+  const guide = conceptGuides[slug];
+  const services = allServices.filter((item) => study.services.includes(item.slug));
+  const breadcrumbs = [{ label: "Home", to: "/" }, { label: "Solution Concepts", to: "/case-studies" }, { label: study.title }];
+
+  return (
+    <>
+      <SEO title={guide.title} description={guide.description} path={`/case-studies/${slug}`} breadcrumbs={breadcrumbs} image={study.image} />
+      <Navbar />
+      <main className="text-[#071B3B]">
+        <section className="bg-[#071B3B] text-white py-20">
+          <Wide className="grid lg:grid-cols-2 gap-12 items-end">
+            <div>
+              <Breadcrumbs items={breadcrumbs} />
+              <p className="mt-10 text-blue-200 font-bold uppercase tracking-[.16em] text-sm">{study.classification} · {study.industry}</p>
+              <h1 className="text-4xl md:text-6xl font-bold mt-5">{study.title}</h1>
+              <p className="text-xl leading-8 text-blue-50/90 mt-6">{guide.lead}</p>
+              <p className="mt-5 text-blue-200">This is a reference design, not a client project.</p>
+              <Link to="/contact" className="inline-block mt-8 bg-white text-[#0b3c86] rounded-xl px-6 py-3.5 font-bold">Discuss a similar project</Link>
+            </div>
+            <img src={study.image} alt={`${study.title} illustration`} className="rounded-3xl w-full aspect-[4/3] object-cover" />
+          </Wide>
+        </section>
+
+        <nav aria-label="On this page" className="sticky top-[70px] lg:top-[90px] z-30 bg-white border-b overflow-x-auto [scrollbar-width:none]">
+          <Wide className="py-4 flex gap-6 min-w-max text-sm font-semibold text-slate-600">
+            {sections.map((item) => <a key={item} href={`#${item.toLowerCase()}`} className="hover:text-[#1559bd]">{item}</a>)}
+          </Wide>
+        </nav>
+
+        <section id="problem" className="py-20 scroll-mt-32">
+          <Wide className="grid lg:grid-cols-2 gap-10 lg:gap-14">
+            <SectionHeader eyebrow="Problem" title={guide.problemTitle} />
+            <div className="space-y-5 text-lg leading-8 text-slate-600">{guide.problem.map((text) => <p key={text}>{text}</p>)}</div>
+          </Wide>
+        </section>
+
+        <section id="design" className="py-20 bg-[#f6f9ff] scroll-mt-32">
+          <Wide>
+            <SectionHeader eyebrow="Design" title="How it works" />
+            <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-10">
+              {guide.flow.map(([step, body], index) => (
+                <li key={step} className="bg-white border border-slate-200 rounded-2xl p-5">
+                  <span className="font-bold text-[#1559bd]" aria-hidden="true">0{index + 1}</span>
+                  <h3 className="font-bold text-xl mt-4">{step}</h3>
+                  <p className="text-slate-600 leading-7 mt-2">{body}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="text-slate-600 mt-8"><strong>Typical technology:</strong> {study.technologies.join(", ")}</p>
+          </Wide>
+        </section>
+
+        <section id="decisions" className="py-20 bg-[#071B3B] text-white scroll-mt-32">
+          <Wide>
+            <SectionHeader light eyebrow="Decisions" title="Three choices that shape the design" />
+            <div className="grid lg:grid-cols-3 gap-5 mt-10">
+              {guide.decisions.map(([question, choice, reason]) => (
+                <article key={question} className="border border-white/15 rounded-2xl p-6">
+                  <h3 className="font-bold text-xl">{question}</h3>
+                  <p className="font-semibold text-blue-200 leading-7 mt-4">{choice}</p>
+                  <p className="text-blue-50/85 leading-7 mt-3">{reason}</p>
+                </article>
+              ))}
+            </div>
+          </Wide>
+        </section>
+
+        <section id="data" className="py-20 scroll-mt-32">
+          <Wide className="grid lg:grid-cols-2 gap-14">
+            <div>
+              <SectionHeader eyebrow="Data" title="What it needs" />
+              <div className="mt-8"><CheckList items={guide.data} /></div>
+            </div>
+            <div>
+              <SectionHeader eyebrow="Measures" title="How to judge it" />
+              <div className="mt-8"><CheckList items={guide.measures} /></div>
+            </div>
+          </Wide>
+        </section>
+
+        <section id="risks" className="py-20 bg-[#f6f9ff] scroll-mt-32">
+          <Wide>
+            <SectionHeader eyebrow="Risks" title="What to watch for" />
+            <dl className="grid lg:grid-cols-3 gap-8 mt-10">
+              {guide.risks.map(([risk, answer]) => (
+                <div key={risk} className="border-l-4 border-[#1559bd] pl-5">
+                  <dt className="font-bold text-xl">{risk}</dt>
+                  <dd className="text-slate-600 leading-7 mt-2">{answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </Wide>
+        </section>
+
+        <section id="start" className="py-20 scroll-mt-32">
+          <Wide>
+            <SectionHeader eyebrow="Start" title="A small first version" body={guide.first} />
+            <h3 className="font-bold text-2xl mt-14">Services this design draws on</h3>
+            <div className="grid md:grid-cols-3 gap-5 mt-6">{services.map((item) => <ServiceCard key={item.slug} service={item} />)}</div>
+          </Wide>
+        </section>
+
+        <CTA title="Discuss a similar project" body="A real design depends on your data, systems and rules. Tell us how the work is done today and what you would like to change." />
+      </main>
+      <Footer />
+    </>
+  );
+}
