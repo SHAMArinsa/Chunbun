@@ -1,75 +1,17 @@
 import { useState } from "react";
 import QuoteModal from "../QuoteModal";
+import ContactForm from "./ContactForm";
 
 import {
   Mail,
   Phone,
   MapPin,
   Clock3,
-  ArrowRight,
 } from "lucide-react";
 
 export default function ContactFormSection() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    company: "",
-    phone: "",
-    subject: "",
-    message: "",
-  });
-
-  const [loading, setLoading] = useState(false);
-
   const [showQuoteModal, setShowQuoteModal] =
     useState(false);
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    try {
-      setLoading(true);
-
-      const response = await fetch(
-        "https://chunbun-cx9u.onrender.com/contact", //"http://localhost:8000/contact",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
-        }
-      );
-
-      const data = await response.json();
-
-      if (data.success) {
-        alert("Message sent successfully!");
-
-        setFormData({
-          name: "",
-          email: "",
-          company: "",
-          phone: "",
-          subject: "",
-          message: "",
-        });
-      } else {
-        alert(data.message);
-      }
-    } catch (err) {
-      alert("Something went wrong");
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <>
@@ -89,105 +31,10 @@ export default function ContactFormSection() {
               <div className="w-16 h-1 bg-[#3B82F6] mt-4 mb-6"></div>
 
               <p className="text-gray-600 mb-8">
-                Fill out the form and our team will get back
-                to you within 24 hours.
+                Tell us what you want to improve and which systems are involved. We will reply by email.
               </p>
 
-              <form
-                onSubmit={handleSubmit}
-                className="space-y-5"
-              >
-
-                <div className="grid md:grid-cols-2 gap-5">
-
-                  <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Your Name *"
-                    className="border rounded-xl p-4 w-full"
-                    required
-                  />
-
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="Your Email *"
-                    className="border rounded-xl p-4 w-full"
-                    required
-                  />
-
-                </div>
-
-                <div className="grid md:grid-cols-2 gap-5">
-
-                  <input
-                    type="text"
-                    name="company"
-                    value={formData.company}
-                    onChange={handleChange}
-                    placeholder="Company Name"
-                    className="border rounded-xl p-4 w-full"
-                  />
-
-                  <input
-                    type="text"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    placeholder="Phone Number"
-                    className="border rounded-xl p-4 w-full"
-                  />
-
-                </div>
-
-                <input
-                  type="text"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  placeholder="Subject *"
-                  className="w-full border rounded-xl p-4"
-                  required
-                />
-
-                <textarea
-                  rows="6"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="How can we help you? *"
-                  className="w-full border rounded-xl p-4"
-                  required
-                />
-
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="
-                  bg-[#3B82F6]
-                  text-white
-                  hover:bg-[#2563EB]
-                  transition-all
-                  duration-300
-                  px-8
-                  py-4
-                  rounded-xl
-                  font-semibold
-                  flex
-                  items-center
-                  gap-2
-                  "
-                >
-                  {loading ? "Sending..." : "Send Message"}
-
-                  <ArrowRight size={18} />
-                </button>
-
-              </form>
+              <ContactForm />
 
             </div>
 
@@ -215,9 +62,9 @@ export default function ContactFormSection() {
                     </div>
 
                     <div>
-                      <h4 className="font-semibold">
+                      <h3 className="font-semibold">
                         Email Us
-                      </h4>
+                      </h3>
 
                       <p className="text-gray-600">
                         info@arinsaaiminds.com
@@ -231,9 +78,9 @@ export default function ContactFormSection() {
                     </div>
 
                     <div>
-                      <h4 className="font-semibold">
+                      <h3 className="font-semibold">
                         Call Us
-                      </h4>
+                      </h3>
 
                       <p className="text-gray-600">
                         +91 9123745946
@@ -247,9 +94,9 @@ export default function ContactFormSection() {
                     </div>
 
                     <div>
-                      <h4 className="font-semibold">
+                      <h3 className="font-semibold">
                         Visit Us
-                      </h4>
+                      </h3>
 
                       <p className="text-gray-600">
                         Kolkata, West Bengal, India
@@ -263,9 +110,9 @@ export default function ContactFormSection() {
                     </div>
 
                     <div>
-                      <h4 className="font-semibold">
+                      <h3 className="font-semibold">
                         Business Hours
-                      </h4>
+                      </h3>
 
                       <p className="text-gray-600">
                         Monday - Friday
@@ -298,7 +145,7 @@ export default function ContactFormSection() {
                 >
                   <div>
                     <h3 className="text-2xl font-semibold">
-                      Get a Free Quote
+                      Need a proposal?
                     </h3>
 
                     <p className="text-white/70 mt-2">

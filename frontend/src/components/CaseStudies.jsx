@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 import partsIntelligenceImg from "../assets/case_studies_parts_intelligence.jpg";
 import ragAssistantImg from "../assets/case_studies_rag_assistant.jpg";
@@ -8,26 +8,25 @@ import procurementAiImg from "../assets/case_studies_procurement_ai.jpg";
 const caseStudies = [
   {
     title: "Manufacturing Knowledge Search Platform",
+    slug: "parts-intelligence-platform",
     category: "Manufacturing",
-    result: "Structured Technical Knowledge Access",
     image: partsIntelligenceImg,
   },
   {
     title: "RAG-Based Enterprise Knowledge Assistant",
+    slug: "enterprise-knowledge-assistant",
     category: "Technology",
-    result: "80% Reduction in Search Time",
     image: ragAssistantImg,
   },
   {
     title: "AI Procurement Automation System",
+    slug: "procurement-automation-system",
     category: "Supply Chain",
-    result: "40% Operational Cost Savings",
     image: procurementAiImg,
   },
 ];
 
 export default function CaseStudies() {
-  const navigate = useNavigate();
 
   return (
     <section className="bg-[#04142D] py-12 md:py-20">
@@ -46,7 +45,7 @@ export default function CaseStudies() {
             font-semibold
             "
           >
-            Success Stories
+            Solution Concepts
           </p>
 
           <h2
@@ -60,9 +59,9 @@ export default function CaseStudies() {
             leading-tight
             "
           >
-            Featured
-            <br />
-            Case Studies
+            How We Would
+            {" "}<br />
+            Solve It
           </h2>
 
           <p
@@ -77,9 +76,7 @@ export default function CaseStudies() {
             leading-7
             "
           >
-            Discover how we help organizations transform
-            operations using AI, automation, and modern
-            digital solutions.
+            Reference designs for common business problems. They show our approach and are not client results.
           </p>
         </div>
 
@@ -118,7 +115,8 @@ export default function CaseStudies() {
 
               <img
                 src={study.image}
-                alt={study.title}
+                alt=""
+                loading="lazy"
                 className="
                 w-full
                 h-[200px]
@@ -167,12 +165,12 @@ export default function CaseStudies() {
                   sm:text-base
                   "
                 >
-                  {study.result}
+                  Solution concept
                 </p>
 
                 <div className="mt-auto pt-6">
-                  <button
-                    onClick={() => navigate("/case-studies")}
+                  <Link
+                    to={`/case-studies/${study.slug}`}
                     className="
                     flex
                     items-center
@@ -184,9 +182,9 @@ export default function CaseStudies() {
                     transition-colors
                     "
                   >
-                    View Case Study
+                    View Concept
                     <ArrowRight size={15} />
-                  </button>
+                  </Link>
                 </div>
 
               </div>

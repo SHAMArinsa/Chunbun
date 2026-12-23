@@ -2,7 +2,7 @@ import { ArrowUpRight, CheckCircle2, Database, FileSearch, ShieldCheck, Workflow
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import SEO from "../components/SEO";
-import captureExpertLogo from "../assets/capture-expert-logo.png";
+import captureExpertLogo from "../assets/optimized/capture-expert-logo.png";
 
 const capabilities = [
   { icon: FileSearch, title: "AI data capture & document intelligence", text: "Collect and extract accurate data from complex, unstructured information." },
@@ -24,7 +24,7 @@ const values = [
 export default function CaptureExpert() {
   return (
     <>
-      <SEO title="Capture.expert | AI Data Capture & Workflow Automation" description="Capture.expert is an AI-powered data intelligence platform for intelligent document processing, data transformation and workflow automation." canonical="/capture-expert" />
+      <SEO title="Capture.expert | AI Data Capture & Workflow Automation" description="Capture.expert is an AI-powered data intelligence platform for intelligent document processing, data transformation and workflow automation." path="/capture-expert" />
       <Navbar />
       <main>
         <section className="relative overflow-hidden bg-[#06172F] text-white py-20 lg:py-28">

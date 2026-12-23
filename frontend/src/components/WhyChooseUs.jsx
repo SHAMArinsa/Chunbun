@@ -8,27 +8,27 @@ import {
 const features = [
   {
     icon: Lightbulb,
-    title: "Innovation Driven",
+    title: "The Simplest Tool That Works",
     description:
-      "We leverage the latest advancements in AI, automation, and cloud technologies to create future-ready solutions.",
+      "If rules or a small change will solve the problem, we say so before suggesting AI.",
   },
   {
     icon: ShieldCheck,
-    title: "Enterprise Reliability",
+    title: "Risk Considered Early",
     description:
-      "Our solutions are designed with security, scalability, and performance at their core.",
+      "Access, sensitive data and human oversight are part of the design, not a final step.",
   },
   {
     icon: Users,
-    title: "Client-Centric Approach",
+    title: "Your Goals First",
     description:
-      "We work closely with clients to understand their goals and deliver measurable business outcomes.",
+      "We start with your goals and agree how success will be judged before development begins.",
   },
   {
     icon: Rocket,
-    title: "Accelerated Growth",
+    title: "Advice and Engineering",
     description:
-      "Helping organizations innovate faster, improve efficiency, and unlock new opportunities.",
+      "The company that plans the work also builds it, so plans stay realistic.",
   },
 ];
 
@@ -43,19 +43,16 @@ export default function WhyChooseUs() {
         <div className="text-center mb-12">
 
           <p className="text-[#3B82F6] uppercase tracking-[3px] text-sm font-semibold">
-            Why Choose Us
+            Our Approach
           </p>
 
           <h2 className="text-white text-4xl lg:text-5xl font-bold mt-3">
-            Trusted Partner For
-            <br />
-            Digital Transformation
+            What to Expect{" "}<br />
+            From Us
           </h2>
 
           <p className="text-gray-400 text-base mt-4 max-w-2xl mx-auto leading-7">
-            Combining business expertise, technical excellence,
-            and innovation to deliver solutions that create
-            long-term value.
+            Four principles that shape the advice we give and the systems we build.
           </p>
 
         </div>

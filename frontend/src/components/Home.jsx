@@ -11,6 +11,7 @@ import CTA from "./CTA";
 import TrustBar from "./TrustBar";
 import Footer, { Certifications } from "./Footer";
 import SEO from "./SEO";
+import { SHOW_CLIENTS, SHOW_REVIEWS, SHOW_STATISTICS } from "../config/sections";
 import WhyChooseUs from "../components/WhyChooseUs";
 import Reviews from "./Reviews";
 import PageTransition from "./PageTransition";
@@ -24,9 +25,9 @@ export default function Home() {
     <PageTransition>
 
       <SEO
-        title="ARINSA AI MINDS | AI Development & Automation Company"
-        description="ARINSA AI MINDS delivers Generative AI, AI Automation, LLM Applications, Web Development, Mobile Apps and Enterprise AI Solutions."
-        keywords="AI Company India, Generative AI, AI Automation, OpenAI, ChatGPT, LLM Development, Web Development, Mobile Apps"
+        title="ARINSA AI MINDS | AI Development & Automation Company in India"
+        description="ARINSA AI MINDS builds generative AI applications, AI agents, workflow automation, data pipelines and enterprise software. Based in Kolkata, India."
+        path="/"
       />
 
       <Navbar />
@@ -35,9 +36,9 @@ export default function Home() {
 
         <Hero />
 
-        <Clients />
+        {SHOW_CLIENTS && <Clients />}
 
-        <Stats />
+        {SHOW_STATISTICS && <Stats />}
 
         <AnimatedSection>
           <Services />
@@ -59,9 +60,11 @@ export default function Home() {
           <CaseStudies />
         </AnimatedSection>
 
-        <AnimatedSection>
-          <Reviews />
-        </AnimatedSection>
+        {SHOW_REVIEWS && (
+          <AnimatedSection>
+            <Reviews />
+          </AnimatedSection>
+        )}
 
         <AnimatedSection>
           <CTA />

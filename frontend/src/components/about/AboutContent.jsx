@@ -22,14 +22,11 @@ export default function AboutContent() {
             <div className="w-16 h-1 bg-[#3B82F6] mt-4 mb-8" />
 
             <p className="text-gray-600 leading-9">
-              We are a team of technologists, innovators and
-              problem-solvers passionate about leveraging AI and
-              automation to solve complex business challenges.
+              ARINSA AI MINDS Private Limited is a technology company led by its two co-founders. One leads business strategy, the other technology and engineering, so commercial and technical questions are considered together.
             </p>
 
             <p className="text-gray-600 leading-9 mt-6">
-              Our solutions are designed to drive efficiency,
-              reduce costs and create new growth opportunities.
+              We work in artificial intelligence, generative AI, automation, custom software, data engineering, cloud and digital transformation. These are closely linked: an AI assistant is only as good as the data, software and access rules around it.
             </p>
 
           </div>
@@ -39,7 +36,7 @@ export default function AboutContent() {
           <div>
 
             <h2 className="text-5xl font-bold text-[#08192F]">
-              What Drives Us
+              What Guides Us
             </h2>
 
             <div className="w-16 h-1 bg-[#3B82F6] mt-4 mb-8" />
@@ -48,22 +45,22 @@ export default function AboutContent() {
 
               <div className="flex gap-4 items-center">
                 <CheckCircle className="text-[#3B82F6]" />
-                <span>Innovation in everything we do</span>
+                <span>Start with the problem, not the technology</span>
               </div>
 
               <div className="flex gap-4 items-center">
                 <CheckCircle className="text-[#3B82F6]" />
-                <span>Client success is our priority</span>
+                <span>Prefer the simplest solution that works</span>
               </div>
 
               <div className="flex gap-4 items-center">
                 <CheckCircle className="text-[#3B82F6]" />
-                <span>Integrity, transparency and trust</span>
+                <span>Say plainly what AI cannot do</span>
               </div>
 
               <div className="flex gap-4 items-center">
                 <CheckCircle className="text-[#3B82F6]" />
-                <span>Excellence through collaboration</span>
+                <span>Keep people responsible for important decisions</span>
               </div>
 
             </div>

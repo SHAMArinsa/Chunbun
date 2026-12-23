@@ -12,7 +12,7 @@ import {
 } from "react-router-dom";
 
 import QuoteModal from "./QuoteModal";
-import arinsaLogo from "../assets/arinsa-logo.png";
+import arinsaLogo from "../assets/optimized/arinsa-logo.png";
 
 export default function Navbar() {
   const location = useLocation();
@@ -162,42 +162,42 @@ export default function Navbar() {
                  <div className="p-3">
 
   <Link
-    to="/services/ai-strategy"
+    to="/services/artificial-intelligence/ai-strategy-consulting"
     className="block px-4 py-3 rounded-xl hover:bg-gray-50"
   >
     AI Strategy & Consulting
   </Link>
 
   <Link
-    to="/services/generative-ai"
+    to="/services/artificial-intelligence/generative-ai-development"
     className="block px-4 py-3 rounded-xl hover:bg-gray-50"
   >
     Generative AI Solutions
   </Link>
 
   <Link
-    to="/services/ai-agents"
+    to="/services/artificial-intelligence/ai-agents"
     className="block px-4 py-3 rounded-xl hover:bg-gray-50"
   >
     AI Agents & Automation
   </Link>
 
   <Link
-    to="/services/data-analytics"
+    to="/services/data-automation/data-warehousing-analytics"
     className="block px-4 py-3 rounded-xl hover:bg-gray-50"
   >
     Data Analytics & BI
   </Link>
 
   <Link
-    to="/services/web-development"
+    to="/services/software-product-engineering/web-application-development"
     className="block px-4 py-3 rounded-xl hover:bg-gray-50"
   >
     Web Development & Mobile Apps
   </Link>
 
   <Link
-    to="/services/cloud-devops"
+    to="/services/cloud-technology/devops-ci-cd"
     className="block px-4 py-3 rounded-xl hover:bg-gray-50"
   >
     Cloud & DevOps
@@ -249,10 +249,10 @@ export default function Navbar() {
                       : ""
                   }`}
                 >
-                  Case Studies
+                  Solution Concepts
                   <ChevronDown size={16} />
                 </Link>
-                <div className="absolute top-full left-0 mt-4 w-[360px] bg-white rounded-2xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50"><div className="p-3"><p className="px-4 pt-2 pb-3 text-xs font-bold uppercase tracking-wider text-gray-400">Featured work</p>{[["AI-Powered Fraud Detection","/case-studies/ai-powered-fraud-detection"],["Recommendation Engine","/case-studies/personalized-recommendation-engine"],["Medical Image Analysis","/case-studies/medical-image-analysis"],["Manufacturing Knowledge Search","/case-studies/parts-intelligence-platform"],["Enterprise Knowledge Assistant","/case-studies/enterprise-knowledge-assistant"],["Procurement Automation","/case-studies/procurement-automation-system"]].map(([name,path])=><Link key={path} to={path} className="block px-4 py-2.5 rounded-xl hover:bg-gray-50">{name}</Link>)}<Link to="/case-studies" className="mt-2 block px-4 py-3 rounded-xl bg-blue-50 text-[#1E40AF] font-semibold">View all case studies →</Link></div></div>
+                <div className="absolute top-full left-0 mt-4 w-[360px] bg-white rounded-2xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50"><div className="p-3"><p className="px-4 pt-2 pb-3 text-xs font-bold uppercase tracking-wider text-gray-400">Reference designs</p>{[["AI-Powered Fraud Detection","/case-studies/ai-powered-fraud-detection"],["Recommendation Engine","/case-studies/personalized-recommendation-engine"],["Medical Image Workflow","/case-studies/medical-image-analysis"],["Manufacturing Knowledge Search","/case-studies/parts-intelligence-platform"],["Enterprise Knowledge Assistant","/case-studies/enterprise-knowledge-assistant"],["Procurement Automation","/case-studies/procurement-automation-system"]].map(([name,path])=><Link key={path} to={path} className="block px-4 py-2.5 rounded-xl hover:bg-gray-50">{name}</Link>)}<Link to="/case-studies" className="mt-2 block px-4 py-3 rounded-xl bg-blue-50 text-[#1E40AF] font-semibold">View all concepts →</Link></div></div>
               </li>
 
               <li>
@@ -303,13 +303,16 @@ export default function Navbar() {
               transition-all
               "
             >
-              Get A Quote
+              <span className="xl:hidden">Enquire</span>
+              <span className="hidden whitespace-nowrap xl:inline">Discuss Your Project</span>
               <ArrowRight size={18} />
             </button>
 
             {/* MOBILE BUTTON */}
 
             <button
+              aria-label="Open menu"
+              aria-expanded={mobileMenuOpen}
               className="
               lg:hidden
               w-11
@@ -351,6 +354,7 @@ export default function Navbar() {
       {/* MOBILE DRAWER */}
 
       <div
+        inert={!mobileMenuOpen}
         className={`
         fixed
         top-0
@@ -381,6 +385,7 @@ export default function Navbar() {
           />
 
           <button
+            aria-label="Close menu"
             onClick={() =>
               setMobileMenuOpen(false)
             }
@@ -408,7 +413,7 @@ export default function Navbar() {
               { name: "About Us", path: "/about" },
               { name: "Internship", path: "/internship" },
               { name: "Industries", path: "/industries" },
-              { name: "Case Studies", path: "/case-studies" },
+              { name: "Solution Concepts", path: "/case-studies" },
               { name: "Blog", path: "/blog" },
               { name: "Contact", path: "/contact" },
             ].map((item) => item.external ? (
@@ -448,16 +453,16 @@ export default function Navbar() {
 
           <div className="mt-6 border-t pt-6">
 
-            <h4 className="text-sm font-bold text-gray-500 uppercase mb-4">
+            <p className="text-sm font-bold text-gray-500 uppercase mb-4">
               Services
-            </h4>
+            </p>
 
             <div className="space-y-2">
 
               <div className="space-y-2">
 
   <Link
-    to="/services/ai-strategy"
+    to="/services/artificial-intelligence/ai-strategy-consulting"
     onClick={() => setMobileMenuOpen(false)}
     className="block px-4 py-2 rounded-lg text-gray-600 hover:bg-gray-100"
   >
@@ -465,7 +470,7 @@ export default function Navbar() {
   </Link>
 
   <Link
-    to="/services/generative-ai"
+    to="/services/artificial-intelligence/generative-ai-development"
     onClick={() => setMobileMenuOpen(false)}
     className="block px-4 py-2 rounded-lg text-gray-600 hover:bg-gray-100"
   >
@@ -473,7 +478,7 @@ export default function Navbar() {
   </Link>
 
   <Link
-    to="/services/ai-agents"
+    to="/services/artificial-intelligence/ai-agents"
     onClick={() => setMobileMenuOpen(false)}
     className="block px-4 py-2 rounded-lg text-gray-600 hover:bg-gray-100"
   >
@@ -481,7 +486,7 @@ export default function Navbar() {
   </Link>
 
   <Link
-    to="/services/data-analytics"
+    to="/services/data-automation/data-warehousing-analytics"
     onClick={() => setMobileMenuOpen(false)}
     className="block px-4 py-2 rounded-lg text-gray-600 hover:bg-gray-100"
   >
@@ -489,7 +494,7 @@ export default function Navbar() {
   </Link>
 
   <Link
-    to="/services/web-development"
+    to="/services/software-product-engineering/web-application-development"
     onClick={() => setMobileMenuOpen(false)}
     className="block px-4 py-2 rounded-lg text-gray-600 hover:bg-gray-100"
   >
@@ -497,7 +502,7 @@ export default function Navbar() {
   </Link>
 
   <Link
-    to="/services/cloud-devops"
+    to="/services/cloud-technology/devops-ci-cd"
     onClick={() => setMobileMenuOpen(false)}
     className="block px-4 py-2 rounded-lg text-gray-600 hover:bg-gray-100"
   >
@@ -518,7 +523,7 @@ export default function Navbar() {
           </div>
 
           <div className="mt-6 border-t pt-6">
-            <h4 className="text-sm font-bold text-gray-500 uppercase mb-4">Industries</h4>
+            <p className="text-sm font-bold text-gray-500 uppercase mb-4">Industries</p>
             <div className="space-y-1">
               {[
                 ["Finance & Banking", "/industries/finance-banking"], ["Retail & E-Commerce", "/industries/retail-ecommerce"], ["Healthcare & Life Sciences", "/industries/healthcare-life-sciences"], ["Manufacturing", "/industries/manufacturing"], ["Education", "/industries/education"], ["Insurance", "/industries/insurance"], ["Logistics & Transportation", "/industries/logistics-transportation"], ["Telecommunications", "/industries/telecommunications"], ["Real Estate", "/industries/real-estate"], ["Government", "/industries/government"], ["View all industries", "/industries"],
@@ -549,7 +554,7 @@ export default function Navbar() {
             transition-all
             "
           >
-            Get A Quote
+            Discuss Your Project
             <ArrowRight size={18} />
           </button>
 

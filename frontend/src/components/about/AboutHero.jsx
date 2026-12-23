@@ -25,17 +25,14 @@ export default function AboutHero() {
 
           <h1 className="text-white text-4xl sm:text-5xl lg:text-7xl font-bold mt-4 leading-tight">
             Driving Innovation.
-            <br />
+            {" "}<br />
             <span className="text-[#3B82F6]">
               Delivering Impact.
             </span>
           </h1>
 
           <p className="text-gray-300 text-base sm:text-xl mt-6 sm:mt-8 leading-7 sm:leading-8">
-            ARINSA AI MINDS is a global technology and consulting
-            company helping organizations unlock the power of AI,
-            automation, digital transformation, and modern software
-            solutions.
+            ARINSA AI MINDS is a technology company in Kolkata, India. We design and build AI, automation, data and software systems for organizations, and we advise on where they are worth using.
           </p>
 
         </div>

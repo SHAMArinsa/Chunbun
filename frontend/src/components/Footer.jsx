@@ -1,18 +1,19 @@
 import { ChevronRight, Send, Mail, Phone, MapPin, Heart, Newspaper } from "lucide-react";
 import { FaLinkedinIn } from "react-icons/fa6";
 import { Link } from "react-router-dom";
+import { SHOW_DPIIT, SHOW_IEC, SHOW_ISO, SHOW_MSME, SHOW_UDYAM } from "../config/sections";
 
-import arinsaLogo from "../assets/arinsa-logo.png";
-import udyamMsmeLogo from "../assets/certifications/udyam-msme.png";
-import isoLogo from "../assets/certifications/iso-9001.png";
+import arinsaLogo from "../assets/optimized/arinsa-logo.png";
+import udyamMsmeLogo from "../assets/optimized/udyam-msme.png";
+import isoLogo from "../assets/optimized/iso-9001.png";
 import msmeLogo from "../assets/certifications/msme-india.jpg";
 import dpiitLogo from "../assets/certifications/dpiit-startup-india.webp";
 import iecLogo from "../assets/certifications/iec.png";
 
 const companyLinks = [
   ["Capture.expert", "/capture-expert"], ["About Us", "/about"],
-  ["Our Team", "/about#our-team"], ["Careers", "/internship"],
-  ["News", "/blog"],
+  ["How We Work", "/how-we-work"], ["Our Team", "/about#our-team"], ["Careers", "/internship"],
+  ["News", "/blog"], ["Questions & Answers", "/faq"],
 ];
 
 const serviceLinks = [
@@ -20,8 +21,9 @@ const serviceLinks = [
   ["Generative AI", "/services/artificial-intelligence/generative-ai-development"],
   ["AI Agents", "/services/artificial-intelligence/ai-agents"],
   ["Automation", "/services/data-automation/workflow-automation"],
-  ["Analytics", "/services/data-automation/data-warehousing-analytics"],
-  ["Web Development", "/services/software-product-engineering/web-application-development"],
+  ["Data Engineering", "/services/data-automation/data-engineering"],
+  ["Custom Software", "/services/software-product-engineering/custom-software-development"],
+  ["Cloud Solutions", "/services/cloud-technology"],
 ];
 
 const industryLinks = [
@@ -46,19 +48,20 @@ function FooterHeading({ children }) {
 
 export function Certifications() {
   const credentials = [
-    { image: isoLogo, alt: "ISO 9001 certified", label: "ISO 9001:2015", className: "w-[88px] h-[88px]" },
-    { image: udyamMsmeLogo, alt: "Udyam and MSME registration", label: "Udyam Registered", className: "w-[142px] h-[84px]" },
-    { image: dpiitLogo, alt: "DPIIT Startup India recognition", label: "DPIIT Recognised", className: "w-[142px] h-[84px]", whiteBackground: true },
-    { image: msmeLogo, alt: "MSME India", label: "MSME India", className: "w-[142px] h-[84px]" },
-    { image: iecLogo, alt: "IEC registration", label: "IEC Registered", className: "w-[88px] h-[88px]" },
-  ];
+    { show: SHOW_ISO, image: isoLogo, alt: "ISO 9001 certified", label: "ISO 9001:2015", className: "w-[88px] h-[88px]" },
+    { show: SHOW_UDYAM, image: udyamMsmeLogo, alt: "Udyam and MSME registration", label: "Udyam Registered", className: "w-[142px] h-[84px]" },
+    { show: SHOW_DPIIT, image: dpiitLogo, alt: "DPIIT Startup India recognition", label: "DPIIT Recognised", className: "w-[142px] h-[84px]", whiteBackground: true },
+    { show: SHOW_MSME, image: msmeLogo, alt: "MSME India", label: "MSME India", className: "w-[142px] h-[84px]" },
+    { show: SHOW_IEC, image: iecLogo, alt: "IEC registration", label: "IEC Registered", className: "w-[88px] h-[88px]" },
+  ].filter(({ show }) => show);
+  if (!credentials.length) return null;
   return <section className="bg-black" aria-label="Registrations and certifications">
     <div className="mx-auto max-w-[1180px] px-6 py-11">
       <p className="mb-8 text-center text-xs font-bold tracking-[0.2em] text-white/65">OUR REGISTRATIONS & CERTIFICATIONS</p>
       <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">{credentials.map((credential) => (
         <div key={credential.label} className="flex flex-col items-center text-center">
           <div className={`flex h-[88px] items-center justify-center ${credential.whiteBackground ? "bg-white px-2" : ""}`}>
-            <img src={credential.image} alt={credential.alt} className={`${credential.className} object-contain`} />
+            <img src={credential.image} alt={credential.alt} loading="lazy" className={`${credential.className} object-contain`} />
           </div>
           <p className="mt-3 text-sm font-bold text-[#E7A700]">{credential.label}</p>
         </div>
@@ -77,7 +80,7 @@ export default function Footer() {
             <img src={arinsaLogo} alt="ARINSA AI MINDS" className="w-[140px] object-contain" />
           </Link>
           <div className="mt-4 h-[3px] w-16 rounded-full bg-[#0B5ED7]" />
-          <p className="mt-5 max-w-[320px] text-sm leading-7 text-[#4A5D84]">We help businesses leverage AI, automation and modern technologies to improve efficiency and accelerate growth.</p>
+          <p className="mt-5 max-w-[320px] text-sm leading-7 text-[#4A5D84]">We design and build AI, automation, data, cloud and custom software systems for organizations.</p>
           <div className="mt-8 flex gap-3" aria-label="ARINSA AI MINDS online links">
             <a href="https://www.linkedin.com/company/arinsaaiminds" target="_blank" rel="noreferrer" aria-label="ARINSA AI MINDS on LinkedIn (opens in a new tab)" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E6ECF5] bg-white text-[#0B5ED7] shadow-sm transition-all duration-300 hover:bg-[#0B5ED7] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B5ED7]"><FaLinkedinIn size={16} aria-hidden="true" /></a>
             <a href="https://www.linkedin.com/newsletters/ai-evolution-arinsa-ai-minds-7311893536457601024" target="_blank" rel="noreferrer" aria-label="ARINSA AI MINDS newsletter (opens in a new tab)" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E6ECF5] bg-white text-[#0B5ED7] shadow-sm transition-all duration-300 hover:bg-[#0B5ED7] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B5ED7]"><Newspaper size={16} aria-hidden="true" /></a>

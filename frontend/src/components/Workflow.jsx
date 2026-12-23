@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   Search,
   PencilRuler,
@@ -11,31 +12,31 @@ const steps = [
     icon: Search,
     title: "Discover",
     description:
-      "Understand business goals, challenges and opportunities for AI adoption.",
+      "Learn how the work is done today, and what a good result would look like.",
   },
   {
     icon: PencilRuler,
     title: "Design",
     description:
-      "Create architecture, workflows and user experiences tailored to your needs.",
+      "Describe the screens, data, connections and limits before building.",
   },
   {
     icon: Code2,
     title: "Develop",
     description:
-      "Build scalable AI solutions, applications and automation systems.",
+      "Build in small parts, starting with the most uncertain one.",
   },
   {
     icon: Rocket,
     title: "Deploy",
     description:
-      "Launch securely with cloud infrastructure, monitoring and integrations.",
+      "Connect it to your environment and introduce it to users in stages.",
   },
   {
     icon: TrendingUp,
     title: "Optimize",
     description:
-      "Continuously improve performance using analytics and feedback loops.",
+      "Compare results with the measures agreed at the start.",
   },
 ];
 
@@ -54,14 +55,13 @@ export default function Workflow() {
           </p>
 
           <h2 className="text-white text-4xl lg:text-5xl font-bold mt-3">
-            How We Deliver
-            <br />
-            Successful Solutions
+            How We
+            {" "}<br />
+            Run a Project
           </h2>
 
           <p className="text-gray-400 text-base mt-4 max-w-2xl mx-auto leading-7">
-            Our proven approach ensures every project is delivered
-            efficiently, strategically and with measurable business value.
+            Five stages, from understanding the problem to improving the system once people are using it.
           </p>
 
         </div>
@@ -136,6 +136,10 @@ export default function Workflow() {
           })}
 
         </div>
+
+        <p className="text-center mt-10">
+          <Link to="/how-we-work" className="font-semibold text-[#60A5FA] hover:underline">See each stage in detail</Link>
+        </p>
 
       </div>
 

@@ -21,31 +21,31 @@ const industries = [
   {
     icon: HeartPulse,
     title: "Healthcare",
-    desc: "AI-powered diagnostics, document intelligence and patient engagement.",
+    desc: "Referrals, coding support, document search and imaging workflow.",
     image: healthcareImage,
   },
   {
     icon: Building2,
     title: "Finance & Banking",
-    desc: "Fraud detection, risk assessment and intelligent automation.",
+    desc: "Fraud alerts, loan files, reconciliation and policy search.",
     image: financeImage,
   },
   {
     icon: ShoppingCart,
     title: "Retail & E-Commerce",
-    desc: "Personalized recommendations and customer analytics.",
+    desc: "Product data, site search, forecasting and recommendations.",
     image: retailImage,
   },
   {
     icon: Factory,
     title: "Manufacturing",
-    desc: "Predictive maintenance and quality inspection solutions.",
+    desc: "Visual inspection, maintenance planning and technical search.",
     image: manufacturingImage,
   },
   {
     icon: Truck,
     title: "Logistics",
-    desc: "Supply chain optimization and route intelligence.",
+    desc: "Shipping documents, exceptions, arrival times and planning.",
     image: logisticsImage,
   },
   {
@@ -63,7 +63,7 @@ const industries = [
   {
     icon: Cpu,
     title: "Technology",
-    desc: "AI-native applications and enterprise innovation platforms.",
+    desc: "Software products, integrations and AI features.",
     image: technologyImage,
   },
 ];
@@ -82,7 +82,7 @@ export default function Industries() {
 
           <h2 className="text-[#08192F] text-6xl font-extrabold mt-4 leading-tight">
             Intelligent Solutions
-            <br />
+            {" "}<br />
             For Every Industry
           </h2>
 

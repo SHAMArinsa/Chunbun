@@ -17,7 +17,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import SEO from "../components/SEO";
 
-import internshipHero from "../assets/internship-hero-v2.png";
+import internshipHero from "../assets/optimized/internship-hero.jpg";
 
 import { faq, plans } from "../data/internship";
 
@@ -206,7 +206,7 @@ export function InternshipHome() {
       <SEO
         title="Industry Internship Program | ARINSA AI MINDS"
         description="A self-paced, project-based internship experience for practical software and AI development skills."
-        canonical="/internship"
+        path="/internship"
       />
 
       <Navbar />
@@ -763,7 +763,7 @@ export function InternshipPlan() {
       <SEO
         title={`${plan.name} | ARINSA AI MINDS`}
         description={plan.description}
-        canonical={`/internship/${plan.slug}`}
+        path={`/internship/${plan.slug}`}
       />
 
       <Navbar />
@@ -933,7 +933,7 @@ export function InternshipRegister() {
       <SEO
         title="Register for Internship | ARINSA AI MINDS"
         description="Internship registration interface."
-        canonical="/internship/register"
+        path="/internship/register"
       />
 
       <Navbar />
@@ -1106,9 +1106,9 @@ export function InternshipFAQ() {
   return (
     <>
       <SEO
-        title="Internship FAQ | ARINSA AI MINDS"
+        title="Internship FAQ: Projects, Certificates and Eligibility | ARINSA AI MINDS"
         description="Frequently asked questions about the ARINSA AI MINDS internship program."
-        canonical="/internship/faq"
+        path="/internship/faq"
       />
 
       <Navbar />

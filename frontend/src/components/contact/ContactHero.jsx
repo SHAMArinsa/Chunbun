@@ -1,4 +1,4 @@
-import contactImg from "../../assets/contact_img.png";
+import contactImg from "../../assets/optimized/contact-hero.jpg";
 
 export default function ContactHero() {
   return (
@@ -14,7 +14,7 @@ export default function ContactHero() {
 
       <img
         src={contactImg}
-        alt="Contact Banner"
+        alt=""
         className="
         absolute
         inset-0
@@ -74,7 +74,7 @@ export default function ContactHero() {
             "
           >
             Let's Build Intelligent
-            <br />
+            {" "}<br />
 
             <span className="text-[#3B82F6]">
               Solutions Together.
@@ -92,9 +92,7 @@ export default function ContactHero() {
             max-w-[700px]
             "
           >
-            Have a project in mind or need expert guidance?
-            We're here to help you unlock the power of AI
-            and drive real business impact.
+            Tell us what you want to improve. A few sentences are enough to begin, and you do not need a specification.
           </p>
 
         </div>

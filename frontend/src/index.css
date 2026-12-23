@@ -37,7 +37,7 @@ html {
   background: #3030a0;
 }
 
-#industries-directory a[href^="/industries/"] {
+#industries-directory a[href^="/industries/"]:not(.more-industry) {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -52,7 +52,7 @@ html {
   transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
 }
 
-#industries-directory a[href^="/industries/"]:hover {
+#industries-directory a[href^="/industries/"]:not(.more-industry):hover {
   transform: translateY(-2px);
   background: #2b68f5;
   box-shadow: 0 8px 20px rgba(25, 89, 237, 0.35);
@@ -70,3 +70,17 @@ html {
   font-size: 1.15rem;
   line-height: 1.25;
 }
+
+/* Printable internship enrolment form */
+@media print {
+  @page { size: A4; margin: 0; }
+  .enrolment-preview > div > div { gap: 0 !important; }
+  .enrolment-page {
+    break-after: page;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .enrolment-page:last-child { break-after: auto; }
+}
+
+.more-industry { color: #1559bd; font-weight: 600; text-decoration: underline; }

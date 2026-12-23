@@ -1,30 +1,30 @@
 import {
   Headphones,
   ShieldCheck,
-  Users,
-  Trophy,
+  Clock3,
+  MessageSquareText,
 } from "lucide-react";
 
 const features = [
   {
     icon: Headphones,
     title: "We're Here To Help",
-    desc: "Our team is ready to answer your questions and provide support.",
+    desc: "Ask about services, scope, timelines or working with us.",
   },
   {
-    icon: Trophy,
-    title: "Your Success Is Our Priority",
-    desc: "We deliver measurable business outcomes.",
+    icon: MessageSquareText,
+    title: "Useful First Reply",
+    desc: "Include your process, users and systems so we can answer specifically.",
   },
   {
     icon: ShieldCheck,
-    title: "Secure & Confidential",
-    desc: "Your information is protected and handled securely.",
+    title: "Your Information",
+    desc: "We use what you send to answer your enquiry. See our privacy policy.",
   },
   {
-    icon: Users,
-    title: "Global Support",
-    desc: "Supporting clients across industries worldwide.",
+    icon: Clock3,
+    title: "Working Hours",
+    desc: "Monday to Friday, 9 AM to 7 PM IST (UTC+5:30).",
   },
 ];
 

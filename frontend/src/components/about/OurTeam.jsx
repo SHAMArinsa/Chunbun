@@ -1,6 +1,6 @@
 import { FaLinkedinIn } from "react-icons/fa6";
-import aritriPhoto from "../../assets/team/aritri-chakraborty.png";
-import sayanPhoto from "../../assets/team/sayan-banerjee.png";
+import aritriPhoto from "../../assets/optimized/aritri-chakraborty.jpg";
+import sayanPhoto from "../../assets/optimized/sayan-banerjee.jpg";
 
 const founders = [
   {
@@ -46,7 +46,8 @@ export default function OurTeam() {
               <div className="flex h-full flex-col gap-7 sm:flex-row sm:items-start">
                 <img
                   src={founder.photo}
-                  alt={founder.name}
+                  alt={`${founder.name}, ${founder.role} at ARINSA AI MINDS`}
+                  loading="lazy"
                   className="h-28 w-28 shrink-0 rounded-3xl object-cover ring-4 ring-[#3B82F6]/10"
                 />
                 <div className="flex flex-1 flex-col">

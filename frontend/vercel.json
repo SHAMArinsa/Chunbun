@@ -1,5 +1,156 @@
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/" }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/services/ai-strategy",
+      "destination": "/services/artificial-intelligence/ai-strategy-consulting",
+      "permanent": true
+    },
+    {
+      "source": "/services/generative-ai",
+      "destination": "/services/artificial-intelligence/generative-ai-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/ai-agents",
+      "destination": "/services/artificial-intelligence/ai-agents",
+      "permanent": true
+    },
+    {
+      "source": "/services/data-analytics",
+      "destination": "/services/data-automation/data-warehousing-analytics",
+      "permanent": true
+    },
+    {
+      "source": "/services/web-development",
+      "destination": "/services/software-product-engineering/web-application-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/cloud-devops",
+      "destination": "/services/cloud-technology/devops-ci-cd",
+      "permanent": true
+    },
+    {
+      "source": "/services/ai-assistants-copilots",
+      "destination": "/services/artificial-intelligence/generative-ai-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/document-intelligence",
+      "destination": "/services/data-automation/intelligent-document-processing",
+      "permanent": true
+    },
+    {
+      "source": "/services/ai-search-knowledge",
+      "destination": "/services/artificial-intelligence/rag-solutions",
+      "permanent": true
+    },
+    {
+      "source": "/services/computer-vision",
+      "destination": "/services/artificial-intelligence/computer-vision",
+      "permanent": true
+    },
+    {
+      "source": "/services/enterprise-software",
+      "destination": "/services/software-product-engineering/custom-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/industries/financial-services",
+      "destination": "/industries/finance-banking",
+      "permanent": true
+    },
+    {
+      "source": "/industries/retail-consumer",
+      "destination": "/industries/retail-ecommerce",
+      "permanent": true
+    },
+    {
+      "source": "/industries/manufacturing-industrial",
+      "destination": "/industries/manufacturing",
+      "permanent": true
+    },
+    {
+      "source": "/industries/logistics-supply-chain",
+      "destination": "/industries/logistics-transportation",
+      "permanent": true
+    },
+    {
+      "source": "/industries/education-edtech",
+      "destination": "/industries/education",
+      "permanent": true
+    },
+    {
+      "source": "/industries/government-public-services",
+      "destination": "/industries/government",
+      "permanent": true
+    },
+    {
+      "source": "/industries/real-estate-construction",
+      "destination": "/industries/real-estate",
+      "permanent": true
+    },
+    {
+      "source": "/industries/media-telecommunications",
+      "destination": "/industries/telecommunications",
+      "permanent": true
+    },
+    {
+      "source": "/internship/register",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/internship/basic",
+      "destination": "/internship",
+      "permanent": true
+    },
+    {
+      "source": "/internship/professional",
+      "destination": "/internship",
+      "permanent": true
+    },
+    {
+      "source": "/internship/premium",
+      "destination": "/internship",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
   ]
 }
