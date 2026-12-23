@@ -8,7 +8,7 @@ export const company = {
   legalName: "ARINSA AI MINDS PRIVATE LIMITED",
   email: "info@arinsaaiminds.com",
   telephone: "+91-91237-45946",
-  address: { locality: "Kolkata", region: "West Bengal", country: "IN" },
+  address: { street: "5 Baikuntha Ghosh Road, Kasba", locality: "Kolkata", postalCode: "700042", region: "West Bengal", country: "IN" },
   linkedin: "https://www.linkedin.com/company/arinsaaiminds",
   description:
     "ARINSA AI MINDS is a technology company in Kolkata, India, that builds AI and generative AI applications, AI automation, enterprise software, data engineering and cloud solutions for organizations.",

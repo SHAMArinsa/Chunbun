@@ -20,7 +20,9 @@ export const organizationSchema = () => ({
   telephone: company.telephone,
   address: {
     "@type": "PostalAddress",
+    streetAddress: company.address.street,
     addressLocality: company.address.locality,
+    postalCode: company.address.postalCode,
     addressRegion: company.address.region,
     addressCountry: company.address.country,
   },

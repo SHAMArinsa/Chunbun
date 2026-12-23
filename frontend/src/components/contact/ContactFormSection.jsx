@@ -1,6 +1,7 @@
 import { useState } from "react";
 import QuoteModal from "../QuoteModal";
 import ContactForm from "./ContactForm";
+import { company } from "../../config/site";
 
 import {
   Mail,
@@ -99,7 +100,8 @@ export default function ContactFormSection() {
                       </h3>
 
                       <p className="text-gray-600">
-                        Kolkata, West Bengal, India
+                        {company.address.street}<br />
+                        {company.address.locality} {company.address.postalCode}, {company.address.region}, India
                       </p>
                     </div>
                   </div>
