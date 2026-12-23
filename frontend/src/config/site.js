@@ -32,3 +32,7 @@ export const founders = [
 export const SOCIAL_IMAGE = { path: "/social-card.jpg", width: 1200, height: 630, alt: "ARINSA AI MINDS: AI, automation, data and software engineering, Kolkata, India" };
 
 export const absoluteUrl = (path = "/") => (/^https?:/.test(path) ? path : `${SITE_URL}${path === "/" ? "/" : path}`);
+
+/* Proves to Google Search Console that this site is ours. It is public by design
+   and must stay on the home page, or Google withdraws access to the search data. */
+export const GOOGLE_SITE_VERIFICATION = "6WmGO16g7Er2R_YpKdoMBebP8ppDXfiPLgH4qkm5vPY";
