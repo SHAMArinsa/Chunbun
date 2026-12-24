@@ -203,7 +203,7 @@ export const paymentTerms = [
   "All instalments must be paid within the specified deadlines confirmed by ARINSA AI MINDS.",
   "Participants must clear the complete programme fee according to their selected payment schedule.",
   "No salary or stipend will be provided during the internship.",
-  "Eligible participants may receive interview opportunities for relevant openings at ARINSA AI MINDS or its partner companies, subject to vacancy availability and eligibility.",
+  "Interview opportunities are available only to Career Internship participants. Those who are eligible may receive them for relevant openings at ARINSA AI MINDS or its partner companies, subject to vacancy availability and eligibility.",
   "Interview opportunities do not guarantee employment or job placement.",
   "Final recruitment decisions rest with the respective hiring companies.",
 ];

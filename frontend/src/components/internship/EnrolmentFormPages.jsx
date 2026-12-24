@@ -14,12 +14,17 @@ const NAVY = "#071B3B";
 const SOFT = "#F3F7FF";
 const INK = "#111111";
 
-const acknowledgements = [
+const interviewTerms = {
+  advanced: "I understand interview opportunities are available only to Career Internship participants and are not part of the Advanced Internship, and that this internship does not guarantee a job, placement or employment.",
+  career: "I understand interview opportunities, available only to Career Internship participants, may be shared for relevant openings at ARINSA AI MINDS or partner companies, subject to vacancy and eligibility, and that an interview does not guarantee a job, placement or employment.",
+};
+
+const acknowledgements = (programme) => [
   "I understand this is a fee-based internship programme and I will pay the programme fee shown in this form.",
   "I understand full payment and instalment options have different discount percentages and final payable amounts, and I agree to pay the final payable amount for the plan selected in this form.",
   "For an instalment plan, I will pay the first instalment at registration and each remaining instalment within its payment window, by the due date ARINSA AI MINDS confirms.",
   "I understand that no salary or stipend is payable for taking part in this internship.",
-  "I understand interview opportunities may be shared for relevant openings at ARINSA AI MINDS or partner companies, subject to vacancy and eligibility, and that an interview does not guarantee a job, placement or employment.",
+  interviewTerms[programme],
   "I have reviewed my programme, payment schedule, final payable amount and these terms before signing.",
 ];
 
@@ -224,7 +229,7 @@ const EnrolmentFormPages = forwardRef(function EnrolmentFormPages({ programme, p
 
         <Section number={3} title="PLEASE READ AND TICK EACH BOX">
           <ul className="space-y-2">
-            {acknowledgements.map((text) => (
+            {acknowledgements(programme).map((text) => (
               <li key={text} className="flex gap-2.5 text-[11.5px] leading-[16px]">
                 <span className="pt-[1px]"><Tick /></span>
                 <span>{text}</span>

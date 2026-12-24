@@ -81,6 +81,7 @@ const programs = [
       ["Can I choose a non-coding area?", "Yes. Areas include testing, support and others alongside development and AI. Choose what fits your interest."],
       ["Is this a remote internship?", "Yes. You work online, submit your work to our team and receive feedback from them."],
       ["Do I need a science or IT background?", "No. The internship is open to everyone — students, graduates and working professionals from any stream or background, including commerce, arts and non-IT. Our team sets work to suit your level."],
+      ["Does this programme include interview opportunities?", "No. Interview opportunities with ARINSA AI MINDS and partner companies are available only to Career Internship participants."],
       ["Can I do this while working?", "Yes, if you can commit about 2–3 hours a day to meet task deadlines."],
     ],
   },
@@ -137,13 +138,14 @@ const programs = [
       "A certificate on completion",
     ],
     interviews: {
+      badge: "Career Internship only",
       title: "Interview Opportunities with ARINSA AI MINDS & Partner Companies",
-      body: "Eligible participants may get opportunities to attend interviews for relevant job openings available at ARINSA AI MINDS or our partner companies, subject to vacancy availability and selection criteria.",
+      body: "This opportunity is available only to Career Internship participants. Eligible participants may get opportunities to attend interviews for relevant job openings available at ARINSA AI MINDS or our partner companies, subject to vacancy availability and selection criteria.",
       disclaimer: "Interview opportunities do not guarantee job placement or employment. Final hiring decisions rest solely with the respective companies.",
     },
     faq: [
       ["Who gives me the work?", "Every task and project is provided by our team over the 24 weeks, based on your skills and area of interest."],
-      ["How is it different from the Advanced Internship?", "It runs for 24 weeks instead of 12 and adds a mock interview and resume building support."],
+      ["How is it different from the Advanced Internship?", "It runs for 24 weeks instead of 12 and adds a mock interview and resume building support. Interview opportunities with ARINSA AI MINDS and partner companies are also available only to Career Internship participants, subject to vacancies and selection criteria."],
       ["Can I do this while working?", "Yes, if you can commit a few hours a day to meet task deadlines."],
       ["Do I need a science or IT background?", "No. The internship is open to everyone — students, graduates and working professionals from any stream or background, including commerce, arts and non-IT. Our team sets work to suit your level."],
     ],
@@ -426,6 +428,7 @@ export default function InternshipPrograms() {
                   <Handshake size={24} />
                 </span>
                 <div>
+                  <p className="inline-block rounded-full bg-violet-700 text-white text-xs font-bold px-3 py-1 mb-3">{program.interviews.badge}</p>
                   <h3 className="text-xl md:text-2xl font-bold text-[#071B3B]">{program.interviews.title}</h3>
                   <p className="text-slate-700 leading-7 mt-3">{program.interviews.body}</p>
                   <p className="text-sm text-slate-600 leading-6 mt-4 border-t border-violet-200 pt-4">
