@@ -98,19 +98,19 @@ export const programmeFees = {
    payment windows as above; only the amounts differ. Set explicitly. */
 const usdAmounts = {
   advanced: {
-    standardPrice: 110,
+    standardPrice: 150,
     plans: {
-      full: { total: 68.2, payments: [68.2] },
-      2: { total: 73.7, payments: [44.22, 29.48] },
+      full: { total: 93, payments: [93] },
+      2: { total: 100.5, payments: [60.3, 40.2] },
     },
   },
   career: {
-    standardPrice: 220,
+    standardPrice: 300,
     plans: {
-      full: { total: 136.4, payments: [136.4] },
-      2: { total: 147.4, payments: [88.44, 58.96] },
-      3: { total: 158.4, payments: [63.36, 47.52, 47.52] },
-      4: { total: 165, payments: [57.75, 35.75, 35.75, 35.75] },
+      full: { total: 186, payments: [186] },
+      2: { total: 201, payments: [120.6, 80.4] },
+      3: { total: 216, payments: [86.4, 64.8, 64.8] },
+      4: { total: 225, payments: [78.75, 48.75, 48.75, 48.75] },
     },
   },
 };
@@ -212,7 +212,7 @@ const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR",
 
 const formatINR = (amount) => inr.format(amount);
 
-// "68.20 USD", or "165 USD" for whole amounts. The space never breaks onto a new line.
+// "100.50 USD", or "225 USD" for whole amounts. The space never breaks onto a new line.
 const formatUSD = (amount) => `${Number.isInteger(amount) ? amount : amount.toFixed(2)}\u00a0USD`;
 
 export const formatMoney = (amount, region = DEFAULT_REGION) =>
