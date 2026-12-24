@@ -5,21 +5,24 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import SEO from "../components/SEO";
 import FlexiblePay from "../components/internship/FlexiblePay";
-import { RECRUITMENT_EMAIL, getPlan, programmeFees, programmeOrder } from "../data/paymentPlans";
+import { DEFAULT_REGION, RECRUITMENT_EMAIL, getPlan, getRegion, programmeFees, programmeOrder } from "../data/paymentPlans";
 
 /* Enrolment & payment page: choose a programme and payment option,
    confirm it, and download the personalised enrolment form.
    Reached from every "Download enrolment form" / payment-option link.
-   URL: /internship/enrol?programme=advanced|career&plan=full|2|3|4 */
+   URL: /internship/enrol?programme=advanced|career&plan=full|2|3|4&region=international */
 export default function InternshipEnrol() {
   const [params, setParams] = useSearchParams();
   const programme = programmeFees[params.get("programme")] ? params.get("programme") : programmeOrder[0];
   const planParam = params.get("plan");
   const initialPlan = getPlan(programme, planParam) ? planParam : undefined;
 
-  const updateUrl = (nextProgramme, nextPlan) => {
+  const region = getRegion(params.get("region"));
+
+  const updateUrl = (nextProgramme, nextPlan, nextRegion = region) => {
     const next = new URLSearchParams({ programme: nextProgramme });
     if (nextPlan) next.set("plan", nextPlan);
+    if (nextRegion !== DEFAULT_REGION) next.set("region", nextRegion);
     setParams(next, { replace: true });
   };
 
@@ -71,6 +74,8 @@ export default function InternshipEnrol() {
         <FlexiblePay
           programme={programme}
           initialPlan={initialPlan}
+          region={region}
+          onRegionChange={(nextRegion, planId) => updateUrl(programme, planId, nextRegion)}
           onProgrammeChange={(slug) => updateUrl(slug)}
           onPlanChange={(planId) => updateUrl(programme, planId)}
         />

@@ -26,15 +26,16 @@ import useEnrolmentPdf from "./useEnrolmentPdf";
 import {
   RECRUITMENT_EMAIL,
   enrolSteps,
-  formatINR,
+  formatMoney,
   paymentTerms,
   planSummary,
-  programmeFees,
   programmeOrder,
   PLAN_CHOICE_MESSAGE,
   PRICING_DISPLAY,
   TAX_LABELS,
   bestPlan,
+  regionOrder,
+  regions,
   planTagline,
 } from "../../data/paymentPlans";
 
@@ -82,20 +83,28 @@ const Radio = ({ selected, theme }) => (
   </span>
 );
 
-export default function FlexiblePay({ programme, onProgrammeChange, initialPlan, onPlanChange }) {
+export default function FlexiblePay({ programme, onProgrammeChange, initialPlan, onPlanChange, region, onRegionChange }) {
+  const allFees = regions[region].fees;
+  const money = (amount) => formatMoney(amount, region);
   const [planByProgramme, setPlanByProgramme] = useState(() => {
     const defaults = Object.fromEntries(programmeOrder.map((slug) => [slug, "full"]));
-    const valid = programmeFees[programme].plans.some((plan) => plan.id === initialPlan);
+    const valid = allFees[programme].plans.some((plan) => plan.id === initialPlan);
     return valid ? { ...defaults, [programme]: initialPlan } : defaults;
   });
   const [confirmed, setConfirmed] = useState(false);
 
-  const fees = programmeFees[programme];
+  const fees = allFees[programme];
   const visiblePlans = fees.plans;
   const planId = planByProgramme[programme];
-  const { downloading, error, clearError, start: startDownload, offscreenForm } = useEnrolmentPdf(programme, planId);
-  const summary = planSummary(programme, planId);
+  const { downloading, error, clearError, start: startDownload, offscreenForm } = useEnrolmentPdf(programme, planId, region);
+  const summary = planSummary(programme, planId, region);
   const theme = themes[programme];
+
+  const changeRegion = (slug) => {
+    onRegionChange(slug, planId);
+    setConfirmed(false);
+    clearError();
+  };
 
   const changeProgramme = (slug) => {
     onProgrammeChange(slug);
@@ -115,7 +124,7 @@ export default function FlexiblePay({ programme, onProgrammeChange, initialPlan,
   };
 
   const mailSubject = encodeURIComponent(`${fees.name} – ${summary.plan.name} – Enrolment`);
-  const previewUrl = `/internship/enrolment-form?programme=${programme}&plan=${planId}`;
+  const previewUrl = `/internship/enrolment-form?programme=${programme}&plan=${planId}${region === "international" ? "&region=international" : ""}`;
 
   return (
     <section id="flexible-pay" className="bg-[#f6f9ff] border-t border-blue-100 py-16 md:py-20 scroll-mt-24">
@@ -138,9 +147,27 @@ export default function FlexiblePay({ programme, onProgrammeChange, initialPlan,
         <div className="mt-12 rounded-3xl bg-white border border-slate-200 shadow-[0_20px_60px_-30px_rgba(7,27,59,.35)] p-5 sm:p-8 md:p-10">
           {/* Step 1: programme */}
           <StepHeading number={1} title="Pick your internship" hint="Payment options change based on the programme you choose." theme={theme} />
+          <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
+            <p id="region-label" className="font-bold text-[#071B3B]">I am applying from</p>
+            <div role="radiogroup" aria-labelledby="region-label" className="grid grid-cols-2 sm:inline-grid gap-1 rounded-xl bg-slate-100 p-1">
+              {regionOrder.map((slug) => (
+                <button
+                  key={slug}
+                  type="button"
+                  role="radio"
+                  aria-checked={slug === region}
+                  onClick={() => changeRegion(slug)}
+                  className={`min-h-11 px-5 rounded-lg text-sm font-bold transition ${slug === region ? `bg-white shadow ${theme.text}` : "text-slate-600 hover:text-[#071B3B]"}`}
+                >
+                  {regions[slug].name}
+                </button>
+              ))}
+            </div>
+            <p aria-live="polite" className="text-sm text-slate-600">{regions[region].currencyLabel}</p>
+          </div>
           <div role="radiogroup" aria-label="Internship programme" className="grid sm:grid-cols-2 gap-4 mt-5">
             {programmeOrder.map((slug) => {
-              const item = programmeFees[slug];
+              const item = allFees[slug];
               const itemTheme = themes[slug];
               const Icon = itemTheme.icon;
               const selected = slug === programme;
@@ -159,7 +186,7 @@ export default function FlexiblePay({ programme, onProgrammeChange, initialPlan,
                   <span className="flex-1 min-w-0">
                     <span className="block font-bold text-lg text-[#071B3B]">{item.name}</span>
                     <span className="block text-sm text-slate-600">
-                      {item.duration} · {formatINR(bestPlan(slug).total)} with full payment
+                      {item.duration} · {money(bestPlan(slug, region).total)} with full payment
                     </span>
                     <span className={`block text-xs font-bold mt-1 ${itemTheme.text}`}>
                       {item.plans.length} ways to pay
@@ -203,22 +230,22 @@ export default function FlexiblePay({ programme, onProgrammeChange, initialPlan,
                       <span className="font-bold text-[#071B3B]">{plan.name}</span>
                       <Radio selected={selected} theme={theme} />
                     </span>
-                    <span className="block text-xs text-slate-600 mt-1">{planTagline(programme, plan)}</span>
+                    <span className="block text-xs text-slate-600 mt-1">{planTagline(programme, plan, region)}</span>
 
                     <span className={`mt-4 rounded-xl px-3 py-3 ${selected ? theme.soft : "bg-slate-50"}`}>
                       {PRICING_DISPLAY.showStandardPrice && (
                         <>
                           <span className="flex justify-between gap-2 text-xs text-slate-600">
                             <span>Standard price</span>
-                            <span className="font-semibold">{formatINR(fees.standardPrice)}</span>
+                            <span className="font-semibold">{money(fees.standardPrice)}</span>
                           </span>
                           <span className="mt-1.5 inline-flex rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold px-2 py-0.5">
-                            {plan.discountPercent}% off · Save {formatINR(discountAmount)}
+                            {plan.discountPercent}% off · Save {money(discountAmount)}
                           </span>
                         </>
                       )}
                       <span className="block text-xs text-slate-600 mt-2">Final payable{TAX_LABELS.show && ` · ${TAX_LABELS.short}`}</span>
-                      <span className="block text-2xl font-bold text-[#071B3B]">{formatINR(plan.total)}</span>
+                      <span className="block text-2xl font-bold text-[#071B3B]">{money(plan.total)}</span>
                     </span>
 
                     <span className="block mt-3 space-y-1.5 text-sm">
@@ -228,7 +255,7 @@ export default function FlexiblePay({ programme, onProgrammeChange, initialPlan,
                             <CalendarClock size={14} className="text-slate-400 shrink-0" />
                             {index === 0 ? "At registration" : payment.window.replace("Between ", "")}
                           </span>
-                          <span className="font-semibold text-[#071B3B]">{formatINR(payment.amount)}</span>
+                          <span className="font-semibold text-[#071B3B]">{money(payment.amount)}</span>
                         </span>
                       ))}
                     </span>
@@ -254,17 +281,18 @@ export default function FlexiblePay({ programme, onProgrammeChange, initialPlan,
                   {[
                     ["Internship programme", fees.name],
                     ["Duration", fees.duration],
+                    ["Applying from", regions[region].name],
                     ["Payment plan", summary.plan.name],
                     ...(PRICING_DISPLAY.showStandardPrice
                       ? [
-                          ["Standard programme price", formatINR(summary.standardPrice)],
+                          ["Standard programme price", money(summary.standardPrice)],
                           ["Discount", `${summary.discountPercent}%`],
-                          ["Discount amount", `−${formatINR(summary.discountAmount)}`],
+                          ["Discount amount", `−${money(summary.discountAmount)}`],
                         ]
                       : []),
-                    [`Final payable amount${TAX_LABELS.show ? ` (${TAX_LABELS.short})` : ""}`, formatINR(summary.plan.total)],
-                    ["Initial payment due", formatINR(summary.atRegistration)],
-                    ["Remaining balance", formatINR(summary.remaining)],
+                    [`Final payable amount${TAX_LABELS.show ? ` (${TAX_LABELS.short})` : ""}`, money(summary.plan.total)],
+                    ["Initial payment due", money(summary.atRegistration)],
+                    ["Remaining balance", money(summary.remaining)],
                   ].map(([label, value]) => (
                     <div key={label} className="flex justify-between gap-4 py-2.5">
                       <dt className="text-slate-500">{label}</dt>
@@ -283,7 +311,7 @@ export default function FlexiblePay({ programme, onProgrammeChange, initialPlan,
                               <span className="text-slate-600">
                                 <span className="font-semibold text-[#071B3B]">{payment.label}</span> · {payment.window}
                               </span>
-                              <span className="font-bold text-[#071B3B]">{formatINR(payment.amount)}</span>
+                              <span className="font-bold text-[#071B3B]">{money(payment.amount)}</span>
                             </li>
                           ))}
                         </ol>
@@ -296,15 +324,15 @@ export default function FlexiblePay({ programme, onProgrammeChange, initialPlan,
                   <p className="mt-4 rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-sm text-emerald-900 flex gap-2">
                     <BadgeCheck size={18} className="shrink-0 mt-0.5" />
                     {PRICING_DISPLAY.showStandardPrice
-                      ? `Great choice — you get our highest discount of ${summary.discountPercent}%, saving ${formatINR(summary.discountAmount)} on the standard price.`
+                      ? `Great choice — you get our highest discount of ${summary.discountPercent}%, saving ${money(summary.discountAmount)} on the standard price.`
                       : "Great choice — full payment has our lowest final payable amount."}
                   </p>
                 ) : (
                   <p className={`mt-4 rounded-xl border p-3 text-sm flex gap-2 ${theme.soft} ${theme.border} text-[#071B3B]`}>
                     <Info size={18} className={`shrink-0 mt-0.5 ${theme.text}`} />
                     {PRICING_DISPLAY.showStandardPrice
-                      ? `You save ${formatINR(summary.discountAmount)} (${summary.discountPercent}%) with this plan. Want the biggest saving? Full payment gets our highest discount of ${bestPlan(programme).discountPercent}% — ${formatINR(bestPlan(programme).total)} in one payment.`
-                      : `Want the lowest final amount? Full payment is ${formatINR(bestPlan(programme).total)} in one payment.`}
+                      ? `You save ${money(summary.discountAmount)} (${summary.discountPercent}%) with this plan. Want the biggest saving? Full payment gets our highest discount of ${bestPlan(programme, region).discountPercent}% — ${money(bestPlan(programme, region).total)} in one payment.`
+                      : `Want the lowest final amount? Full payment is ${money(bestPlan(programme, region).total)} in one payment.`}
                   </p>
                 )}
 
@@ -317,7 +345,7 @@ export default function FlexiblePay({ programme, onProgrammeChange, initialPlan,
                   />
                   <span className="text-slate-700">
                     I confirm I have selected the <strong>{fees.name}</strong> with the <strong>{summary.plan.name}</strong> plan,
-                    and I agree to pay the final payable amount of <strong>{formatINR(summary.plan.total)}</strong> as per the schedule above.
+                    and I agree to pay the final payable amount of <strong>{money(summary.plan.total)}</strong> as per the schedule above.
                   </span>
                 </label>
               </div>
@@ -337,7 +365,7 @@ export default function FlexiblePay({ programme, onProgrammeChange, initialPlan,
                 {confirmed ? (
                   <ul className="mt-4 space-y-1.5 text-sm">
                     <li className="flex gap-2"><CheckCircle2 size={17} className="shrink-0 mt-0.5 text-emerald-300" /> {fees.name} · {fees.duration}</li>
-                    <li className="flex gap-2"><CheckCircle2 size={17} className="shrink-0 mt-0.5 text-emerald-300" /> {summary.plan.name} · {formatINR(summary.plan.total)} total</li>
+                    <li className="flex gap-2"><CheckCircle2 size={17} className="shrink-0 mt-0.5 text-emerald-300" /> {summary.plan.name} · {money(summary.plan.total)} total</li>
                   </ul>
                 ) : (
                   <p className="mt-4 rounded-xl bg-white/10 border border-white/20 p-3 text-sm flex gap-2">

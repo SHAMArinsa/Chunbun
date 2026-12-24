@@ -4,7 +4,7 @@ import { ArrowLeft, Download, Loader2, Printer } from "lucide-react";
 
 import SEO from "../components/SEO";
 import EnrolmentFormPages, { A4_HEIGHT, A4_WIDTH } from "../components/internship/EnrolmentFormPages";
-import { getPlan, programmeFees } from "../data/paymentPlans";
+import { getPlan, getRegion, programmeFees } from "../data/paymentPlans";
 import { downloadEnrolmentPdf } from "../utils/enrolmentPdf";
 
 const PAGE_GAP = 24;
@@ -28,6 +28,7 @@ export default function InternshipEnrolmentForm() {
   const [params] = useSearchParams();
   const programme = params.get("programme");
   const planId = params.get("plan");
+  const region = getRegion(params.get("region"));
   const valid = Boolean(programmeFees[programme] && getPlan(programme, planId));
 
   const formRef = useRef(null);
@@ -40,7 +41,7 @@ export default function InternshipEnrolmentForm() {
     setDownloading(true);
     setError("");
     try {
-      await downloadEnrolmentPdf(formRef.current, programme, planId);
+      await downloadEnrolmentPdf(formRef.current, programme, planId, region);
     } catch {
       setError("Your PDF could not be created. Please use Print and choose “Save as PDF”.");
     } finally {
@@ -59,7 +60,7 @@ export default function InternshipEnrolmentForm() {
 
       <div className="print:hidden sticky top-0 z-10 bg-[#0B0B0C] text-white">
         <div className="max-w-[860px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <Link to={valid ? `/internship/enrol?programme=${programme}&plan=${planId}` : "/internship/enrol"} className="text-sm flex items-center gap-2 text-white/80 hover:text-white">
+          <Link to={valid ? `/internship/enrol?programme=${programme}&plan=${planId}${region === "international" ? "&region=international" : ""}` : "/internship/enrol"} className="text-sm flex items-center gap-2 text-white/80 hover:text-white">
             <ArrowLeft size={16} /> Back to payment plans
           </Link>
           {valid && (
@@ -94,7 +95,7 @@ export default function InternshipEnrolmentForm() {
             style={{ width: `min(${A4_WIDTH}px, calc(100% - 32px))`, height: (A4_HEIGHT * 2 + PAGE_GAP) * scale }}
           >
             <div className="origin-top-left print:!transform-none" style={{ transform: `scale(${scale})`, width: A4_WIDTH }}>
-              <EnrolmentFormPages ref={formRef} programme={programme} planId={planId} gap={PAGE_GAP} />
+              <EnrolmentFormPages ref={formRef} programme={programme} planId={planId} region={region} gap={PAGE_GAP} />
             </div>
           </div>
         ) : (

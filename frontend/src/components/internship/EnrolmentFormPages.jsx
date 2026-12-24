@@ -1,7 +1,7 @@
 import { forwardRef } from "react";
 
 import arinsaLogo from "../../assets/arinsa-logo.png";
-import { PRICING_DISPLAY, RECRUITMENT_EMAIL, TAX_LABELS, formatINR, planSummary } from "../../data/paymentPlans";
+import { PRICING_DISPLAY, RECRUITMENT_EMAIL, TAX_LABELS, formatMoney, planSummary, regions } from "../../data/paymentPlans";
 
 /* Two fixed A4 pages (794 × 1123 CSS px at 96 dpi). Used for the on-screen
    preview, for printing, and as the source of the downloadable PDF. */
@@ -71,8 +71,10 @@ const PageFrame = ({ page, total, children }) => (
   </div>
 );
 
-const EnrolmentFormPages = forwardRef(function EnrolmentFormPages({ programme, planId, gap = 24 }, ref) {
-  const summary = planSummary(programme, planId);
+const EnrolmentFormPages = forwardRef(function EnrolmentFormPages({ programme, planId, region, gap = 24 }, ref) {
+  const summary = planSummary(programme, planId, region);
+  const money = (amount) => formatMoney(amount, region);
+  const international = region === "international";
   if (!summary) return null;
   const { programme: fees, plan } = summary;
 
@@ -113,11 +115,11 @@ const EnrolmentFormPages = forwardRef(function EnrolmentFormPages({ programme, p
             <div>
               <p className="text-[10px] font-bold tracking-[.16em]" style={{ color: "#9CC3FF" }}>YOUR SELECTION</p>
               <p className="text-[19px] font-bold mt-1">{fees.name} · {fees.duration}</p>
-              <p className="text-[12.5px] mt-0.5 text-white/80">Payment plan: <b className="text-white">{plan.name}</b></p>
+              <p className="text-[12.5px] mt-0.5 text-white/80">Payment plan: <b className="text-white">{plan.name}</b> · Applying from: <b className="text-white">{regions[region].name}</b></p>
             </div>
             <div className="text-right">
               <p className="text-[10px] text-white/70">Final payable amount</p>
-              <p className="text-[24px] font-bold" style={{ color: "#9CC3FF" }}>{formatINR(plan.total)}</p>
+              <p className="text-[24px] font-bold" style={{ color: "#9CC3FF" }}>{money(plan.total)}</p>
               {TAX_LABELS.show && <p className="text-[9.5px] text-white/70">{TAX_LABELS.inclusive}</p>}
             </div>
           </div>
@@ -125,13 +127,13 @@ const EnrolmentFormPages = forwardRef(function EnrolmentFormPages({ programme, p
             {[
               ...(PRICING_DISPLAY.showStandardPrice
                 ? [
-                    ["Standard price", formatINR(summary.standardPrice)],
+                    ["Standard price", money(summary.standardPrice)],
                     ["Discount", `${summary.discountPercent}%`],
-                    ["Discount amount", `−${formatINR(summary.discountAmount)}`],
+                    ["Discount amount", `−${money(summary.discountAmount)}`],
                   ]
                 : []),
-              ["Initial payment due", formatINR(summary.atRegistration)],
-              ["Remaining balance", formatINR(summary.remaining)],
+              ["Initial payment due", money(summary.atRegistration)],
+              ["Remaining balance", money(summary.remaining)],
             ].map(([label, value]) => (
               <div key={label} className="rounded-[6px] bg-white/10 px-3 py-2">
                 <p className="text-white/70">{label}</p>
@@ -157,13 +159,13 @@ const EnrolmentFormPages = forwardRef(function EnrolmentFormPages({ programme, p
               <tr key={payment.label}>
                 <td className="border border-black/25 px-2.5 py-2 font-bold">{payment.label}</td>
                 <td className="border border-black/25 px-2.5 py-2">{payment.window}</td>
-                <td className="border border-black/25 px-2.5 py-2 text-right font-bold">{formatINR(payment.amount)}</td>
+                <td className="border border-black/25 px-2.5 py-2 text-right font-bold">{money(payment.amount)}</td>
                 <td className="border border-black/25 px-2.5 py-2" />
               </tr>
             ))}
             <tr style={{ background: SOFT }}>
               <td colSpan={2} className="border border-black/25 px-2.5 py-2 font-bold">Final payable amount{TAX_LABELS.show && ` ${TAX_LABELS.bracket}`}</td>
-              <td className="border border-black/25 px-2.5 py-2 text-right font-bold">{formatINR(plan.total)}</td>
+              <td className="border border-black/25 px-2.5 py-2 text-right font-bold">{money(plan.total)}</td>
               <td className="border border-black/25 px-2.5 py-2" />
             </tr>
           </tbody>
@@ -176,11 +178,11 @@ const EnrolmentFormPages = forwardRef(function EnrolmentFormPages({ programme, p
           <div className="grid grid-cols-2 gap-x-5 gap-y-2.5">
             <Field label="Full name" hint="as on your ID" />
             <Field label="Date of birth" hint="DD / MM / YYYY" />
-            <Field label="Mobile number" />
+            <Field label="Mobile number" hint={international ? "with country code" : undefined} />
             <Field label="Email address" />
             <Field label="Residential address" wide />
-            <Field label="City" />
-            <Field label="PIN code" />
+            <Field label={international ? "City and country" : "City"} />
+            <Field label={international ? "Postal code" : "PIN code"} />
             <div className="col-span-2">
               <span className="text-[11.5px] font-bold">I am currently</span>
               <span className="text-[9.5px] text-black/50"> — tick one · open to everyone, from any background</span>
@@ -203,7 +205,7 @@ const EnrolmentFormPages = forwardRef(function EnrolmentFormPages({ programme, p
             <img src={arinsaLogo} alt="" className="w-[52px] h-[52px] object-contain" />
             <div>
               <p className="text-[13px] font-bold">Internship Enrolment &amp; Payment Plan Form</p>
-              <p className="text-[11px] text-black/60">{fees.name} · {plan.name} · {formatINR(plan.total)}</p>
+              <p className="text-[11px] text-black/60">{fees.name} · {plan.name} · {money(plan.total)}</p>
             </div>
           </div>
           <div className="text-right">
@@ -215,7 +217,7 @@ const EnrolmentFormPages = forwardRef(function EnrolmentFormPages({ programme, p
         <Section number={2} title="PROGRAMME & PLAN CONFIRMATION">
           <div className="flex gap-6 text-[11.5px]">
             <span className="flex items-center gap-2"><Tick checked /> {fees.name} ({fees.duration})</span>
-            <span className="flex items-center gap-2"><Tick checked /> {plan.name} — {formatINR(plan.total)} final payable</span>
+            <span className="flex items-center gap-2"><Tick checked /> {plan.name} — {money(plan.total)} final payable</span>
           </div>
           <p className="text-[10px] text-black/55 mt-1.5">Pre-filled from your online selection. To change it, download a new form from the ARINSA website.</p>
         </Section>
@@ -266,7 +268,7 @@ const EnrolmentFormPages = forwardRef(function EnrolmentFormPages({ programme, p
             ))}
           </div>
           <p className="mt-2.5 text-[11.5px]">
-            Email both pages to <b>{RECRUITMENT_EMAIL}</b> with the subject <b>“{fees.name} – {plan.name} – Your Name”</b>, then make your first payment of <b>{formatINR(summary.atRegistration)}</b> using the payment link sent from <b>{RECRUITMENT_EMAIL}</b>.
+            Email both pages to <b>{RECRUITMENT_EMAIL}</b> with the subject <b>“{fees.name} – {plan.name} – Your Name”</b>, then make your first payment of <b>{money(summary.atRegistration)}</b> using the payment link sent from <b>{RECRUITMENT_EMAIL}</b>.
           </p>
         </Section>
 

@@ -2,7 +2,7 @@ import { programmeFees } from "../data/paymentPlans";
 
 /* Turns the rendered A4 form pages inside `container` into a PDF download.
    Each `.enrolment-page` becomes one A4 page. */
-export async function downloadEnrolmentPdf(container, programmeSlug, planId) {
+export async function downloadEnrolmentPdf(container, programmeSlug, planId, region) {
   const pages = [...container.querySelectorAll(".enrolment-page")];
   if (pages.length === 0) throw new Error("Form pages not rendered");
 
@@ -24,6 +24,6 @@ export async function downloadEnrolmentPdf(container, programmeSlug, planId) {
 
   const programme = programmeFees[programmeSlug];
   const plan = programme.plans.find((item) => item.id === planId);
-  pdf.setProperties({ title: `ARINSA AI MINDS – ${programme.name} – ${plan.name} – Enrolment Form`, author: "ARINSA AI MINDS" });
-  pdf.save(`ARINSA_Enrolment_Form_${programme.name.replace(/\s+/g, "_")}_${plan.name.replace(/\s+/g, "_")}.pdf`);
+  pdf.setProperties({ title: `ARINSA AI MINDS – ${programme.name} – ${plan.name} – Enrolment Form${region === "international" ? " (International)" : ""}`, author: "ARINSA AI MINDS" });
+  pdf.save(`ARINSA_Enrolment_Form_${programme.name.replace(/\s+/g, "_")}_${plan.name.replace(/\s+/g, "_")}${region === "international" ? "_International" : ""}.pdf`);
 }

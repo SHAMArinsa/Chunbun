@@ -94,14 +94,69 @@ export const programmeFees = {
   },
 };
 
+/* Fees for international applicants, in US dollars. Same plans, discounts and
+   payment windows as above; only the amounts differ. Set explicitly. */
+const usdAmounts = {
+  advanced: {
+    standardPrice: 110,
+    plans: {
+      full: { total: 68.2, payments: [68.2] },
+      2: { total: 73.7, payments: [44.22, 29.48] },
+    },
+  },
+  career: {
+    standardPrice: 220,
+    plans: {
+      full: { total: 136.4, payments: [136.4] },
+      2: { total: 147.4, payments: [88.44, 58.96] },
+      3: { total: 158.4, payments: [63.36, 47.52, 47.52] },
+      4: { total: 165, payments: [57.75, 35.75, 35.75, 35.75] },
+    },
+  },
+};
+
+const internationalFees = Object.fromEntries(
+  Object.entries(programmeFees).map(([slug, programme]) => [
+    slug,
+    {
+      ...programme,
+      standardPrice: usdAmounts[slug].standardPrice,
+      plans: programme.plans.map((plan) => {
+        const usd = usdAmounts[slug].plans[plan.id];
+        if (usd.payments.length !== plan.payments.length) {
+          throw new Error(`USD instalments missing in ${programme.name} – ${plan.name}`);
+        }
+        return {
+          ...plan,
+          total: usd.total,
+          payments: plan.payments.map((payment, index) => ({ ...payment, amount: usd.payments[index] })),
+        };
+      }),
+    },
+  ]),
+);
+
+/* Where the applicant is applying from. Decides the currency shown on the
+   enrolment page and on the enrolment form. URL: &region=international */
+export const DEFAULT_REGION = "india";
+export const regions = {
+  india: { slug: "india", name: "India", currencyLabel: "Fees in Indian rupees (₹)", fees: programmeFees },
+  international: { slug: "international", name: "Outside India", currencyLabel: "Fees in US dollars (USD)", fees: internationalFees },
+};
+export const regionOrder = ["india", "international"];
+
+export const getRegion = (slug) => (Object.hasOwn(regions, slug ?? "") ? slug : DEFAULT_REGION);
+
 // Guard against typos: every plan must satisfy
 //   standardPrice × discountPercent / 100 = standardPrice − total, and
 //   the instalments must add up to total.
-for (const programme of Object.values(programmeFees)) {
+// Compared in paise / cents so decimal amounts add up exactly.
+const minor = (amount) => Math.round(amount * 100);
+for (const programme of regionOrder.flatMap((slug) => Object.values(regions[slug].fees))) {
   for (const plan of programme.plans) {
-    const discount = (programme.standardPrice * plan.discountPercent) / 100;
-    const paid = plan.payments.reduce((sum, payment) => sum + payment.amount, 0);
-    if (discount !== programme.standardPrice - plan.total || paid !== plan.total) {
+    const discount = programme.standardPrice * plan.discountPercent;
+    const paid = plan.payments.reduce((sum, payment) => sum + minor(payment.amount), 0);
+    if (discount !== minor(programme.standardPrice) - minor(plan.total) || paid !== minor(plan.total)) {
       throw new Error(`Pricing mismatch in ${programme.name} – ${plan.name}`);
     }
   }
@@ -155,17 +210,23 @@ export const paymentTerms = [
 
 const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 
-export const formatINR = (amount) => inr.format(amount);
+const formatINR = (amount) => inr.format(amount);
 
-export function getPlan(programmeSlug, planId) {
-  const programme = programmeFees[programmeSlug];
+// "68.20 USD", or "165 USD" for whole amounts. The space never breaks onto a new line.
+const formatUSD = (amount) => `${Number.isInteger(amount) ? amount : amount.toFixed(2)}\u00a0USD`;
+
+export const formatMoney = (amount, region = DEFAULT_REGION) =>
+  region === "international" ? formatUSD(amount) : formatINR(amount);
+
+export function getPlan(programmeSlug, planId, region = DEFAULT_REGION) {
+  const programme = regions[region].fees[programmeSlug];
   if (!programme) return null;
   return programme.plans.find((plan) => plan.id === planId) || null;
 }
 
-export function planSummary(programmeSlug, planId) {
-  const programme = programmeFees[programmeSlug];
-  const plan = getPlan(programmeSlug, planId);
+export function planSummary(programmeSlug, planId, region = DEFAULT_REGION) {
+  const programme = regions[region].fees[programmeSlug];
+  const plan = getPlan(programmeSlug, planId, region);
   if (!programme || !plan) return null;
   const [first, ...rest] = plan.payments;
   return {
@@ -182,15 +243,15 @@ export function planSummary(programmeSlug, planId) {
 }
 
 // Full-payment plan of a programme: the lowest final amount and highest discount.
-export function bestPlan(programmeSlug) {
-  return programmeFees[programmeSlug].plans.find((plan) => plan.id === "full");
+export function bestPlan(programmeSlug, region = DEFAULT_REGION) {
+  return regions[region].fees[programmeSlug].plans.find((plan) => plan.id === "full");
 }
 
 // "Save ₹3,040 with Full Payment." or the plan's own tagline.
-export function planTagline(programmeSlug, plan) {
+export function planTagline(programmeSlug, plan, region = DEFAULT_REGION) {
   if (plan.id === "full") {
     return PRICING_DISPLAY.showStandardPrice
-      ? `Save ${formatINR(programmeFees[programmeSlug].standardPrice - plan.total)} with Full Payment.`
+      ? `Save ${formatMoney(regions[region].fees[programmeSlug].standardPrice - plan.total, region)} with Full Payment.`
       : "Our lowest price — one payment, nothing more to pay later.";
   }
   return plan.tagline;
